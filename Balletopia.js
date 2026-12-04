@@ -25,7 +25,7 @@
 
 // ───────── In-app updates (app-blueprints · in-app-updates) ─────────
 // This build's version. When releasing, bump it and add a matching entry to releases.json.
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const APP_ID = 'balletopia';   // unique per app, never changes
 const REPO_RAW = 'https://raw.githubusercontent.com/gadominas/Balletopia/main/';
 const SCRIPT_FILE = 'Balletopia.js';   // the script's file name in the repository
@@ -2393,6 +2393,7 @@ async function bootSteps(isClosed) {
   startLog("data handed to the page");
   await ev(`window.__boot(${safeJSON(st)})`);
   boot.done = true;
+  saveWidget(widgetSnapshot());   // widgets Step 5: after the app loads its data, so the widget is current from the first open
   let seen = "";
   try { seen = await ev(`document.visibilityState + ", " + innerWidth + "x" + innerHeight + ", splash " + (document.getElementById("splash") || {}).className`, 5000); } catch (e) { seen = String(e.message || e); }
   startLog(`screen ready in ${((Date.now() - t0) / 1000).toFixed(1)} s (page: ${seen})`);
