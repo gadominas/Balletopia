@@ -4,6 +4,31 @@
   "script": "Balletopia.js",
   "releases": [
     {
+      "version": "1.0.1",
+      "date": "2026-12-04",
+      "title": "A widget that's ready at once",
+      "highlights": [
+        {
+          "icon": "🩰",
+          "title": "Widget ready at once",
+          "text": "The widget shows the level and today's lesson as soon as Balletopia has opened."
+        },
+        {
+          "icon": "⭐",
+          "title": "Up to date every time",
+          "text": "Each time Balletopia opens, the widget catches up with the latest XP and lessons."
+        },
+        {
+          "icon": "💾",
+          "title": "Everything kept",
+          "text": "Your dancer's progress, outfits and settings carry over as they are."
+        }
+      ],
+      "fixes": [
+        "The widget's snapshot is saved right after start-up too (widgets Step 5), not only after a lesson, a change or on close"
+      ]
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-04",
       "title": "The first Studio and Backstage",
