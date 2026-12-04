@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balletopia: Safe ballet at home, for each age, with grown-ups in charge</title>
+<meta name="description" content="Ballet lessons for children aged 3 to 10 that follow the rules for their age, with a Backstage for grown-ups. Free on iPhone, in Scriptable.">
+<meta property="og:title" content="Balletopia: Little dancers. Big dreams.">
+<meta property="og:description" content="Lessons safe for each age in four dance worlds, and a Backstage for grown-ups behind a maths question.">
+<meta property="og:image" content="https://gadominas.github.io/Balletopia/assets/og.png">
+<meta property="og:url" content="https://gadominas.github.io/Balletopia/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8F3FA">
+<link rel="icon" href="assets/icon-1024.png">
+<link rel="apple-touch-icon" href="assets/icon-1024.png">
+<link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ── PER APP: fonts and tokens (PRODUCT-SITE.md › 3) ── two families, self-hosted in assets/fonts with their licences */
+@font-face{font-family:"Bodoni Moda";src:url(assets/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* Balletopia's palette: the plum tile, the pink tutu and the gold stage line of the icon and launch screen */
+  --page:#F8F3FA; --paper:#FFFFFF; --ground:#24183A; --ground-2:#2E2147;
+  --ink:#24183A; --ink-2:#4A3D60; --mute:#6E6382; --rule:#E3D9EC;
+  --accent:#FF8FB8; --accent-hover:#FF7BAB; --accent-ink:#24183A;
+  --accent-deep:#B42F68;
+  --lilac:#6B45B8; --gold:#F7C948;
+  --focus:#6B45B8;
+  --mark:linear-gradient(90deg,var(--gold),var(--gold));
+  --display:"Bodoni Moda", ui-serif, Georgia, serif; --body:"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --wrap:1160px; --gut:clamp(20px, 5vw, 56px);
+}
+/* ── shared: the same in every product site ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.02;font-weight:800}
+p{margin:0}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink-2);max-width:34em}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--paper);padding:8px 12px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--body);text-decoration:none;border-radius:14px;padding:15px 22px;border:0;cursor:pointer}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{background:var(--accent-hover)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:rgba(21,24,29,.06)}
+.btn svg{width:18px;height:18px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(248,243,250,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.scrolled{border-bottom-color:var(--rule)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--display);letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{color:var(--accent-deep)}
+.bar nav{display:flex;align-items:center;gap:26px;font-weight:500;font-size:15.5px}
+.bar nav a{text-decoration:none;color:var(--ink-2)}
+.bar nav a:hover{color:var(--ink)}
+.bar .btn{padding:10px 16px;font-size:15px;border-radius:11px}
+@media (max-width:760px){.bar nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(58px,8.6vw,118px);line-height:.92;font-weight:800;letter-spacing:-.035em}
+.hero h1 span{display:block}
+.hero h1 .mark{position:relative;width:max-content}
+.hero h1 .mark{margin-bottom:.12em}
+.hero h1 .mark::after{content:"";position:absolute;left:.04em;right:.08em;bottom:-.13em;height:.085em;border-radius:99px;background:var(--mark)}
+.hero .lead{margin:30px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.facts{margin-top:22px;font-size:15px;color:var(--mute);max-width:36em}
+@media (max-width:920px){.hero .wrap{grid-template-columns:1fr}}
+
+/* video */
+.film{background:var(--ground);color:#F6F7F9;padding:clamp(64px,9vw,120px) 0}
+.film .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(36px,6vw,88px);align-items:center}
+.film h2{color:#fff}
+.film .lead{color:#C9CED6;margin:18px 0 28px}
+.phone{width:min(330px,78vw);border-radius:44px;padding:11px;background:#2A303A;box-shadow:0 0 0 1px #3A414D,0 40px 80px -30px rgba(0,0,0,.7)}
+.phone video,.phone img{border-radius:34px;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;background:#0E1116}
+.chapters{list-style:none;margin:0;padding:0;border-top:1px solid #2F3540;max-width:520px}
+.chapters li{border-bottom:1px solid #2F3540}
+.chapters button{width:100%;display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:baseline;text-align:left;background:none;border:0;color:#AEB5BF;font:500 17px/1.4 var(--body);padding:13px 0;cursor:pointer}
+.chapters button time{font-variant-numeric:tabular-nums;color:#7D8592;font-size:15px}
+.chapters button:hover{color:#fff}
+.chapters button.on{color:#fff}
+.chapters button.on time{color:var(--accent)}
+.film .note{color:#7D8592;font-size:14px;margin-top:18px;max-width:520px}
+@media (max-width:820px){.film .wrap{grid-template-columns:1fr;justify-items:center}.film .film-copy{width:100%}}
+
+/* story */
+.story{padding:clamp(72px,10vw,140px) 0 clamp(40px,6vw,80px)}
+.story-head{max-width:720px;margin-bottom:clamp(36px,5vw,64px)}
+.story-head .lead{margin-top:18px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.stage{position:sticky;top:96px;height:calc(100vh - 130px);max-height:760px;display:flex;align-items:center;justify-content:center}
+.stage .phone{background:#20252D;width:min(340px,100%)}
+.stage .screens{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:390/844}
+.stage .screens img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;opacity:0;transition:opacity .45s ease}
+.stage .screens img.on{opacity:1}
+.steps{list-style:none;margin:0;padding:0}
+.step{min-height:68vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;opacity:.38;transition:opacity .35s}
+.step.on{opacity:1}
+.step time{font:600 15px var(--body);color:var(--accent-deep)}
+.step h3{font-size:clamp(28px,3vw,38px);line-height:1.08;margin:6px 0 12px;font-weight:700}
+.step p{color:var(--ink-2);max-width:30em;font-size:18px}
+.step .inline-shot{display:none}
+@media (max-width:860px){
+  .story-grid{grid-template-columns:1fr}.stage{display:none}
+  .step{min-height:0;opacity:1;padding:22px 0 34px}
+  .step .inline-shot{display:block;height:auto;aspect-ratio:390/844;width:min(300px,82vw);margin:18px 0 0;border-radius:30px;box-shadow:0 0 0 9px #20252D,0 24px 50px -24px rgba(0,0,0,.5)}
+}
+
+/* screens strip */
+.strip{padding:clamp(56px,8vw,100px) 0 clamp(64px,9vw,110px);background:var(--ground-2);color:#F6F7F9;overflow:hidden}
+.strip-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+.strip h2{color:#fff}
+.strip-nav{display:flex;gap:8px}
+.strip-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid #3A414D;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.strip-nav button:hover{background:#2A303A}
+.strip-nav svg{width:20px;height:20px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut))) 18px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail img{flex:none;width:clamp(230px,24vw,300px);height:auto;aspect-ratio:360/840;scroll-snap-align:start;border-radius:22px}
+.rail img.wide{width:clamp(320px,34vw,420px);aspect-ratio:360/331;align-self:center}
+
+/* install */
+.install{padding:clamp(72px,10vw,130px) 0}
+.install-grid>*,.how>li>div{min-width:0}
+.install-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,6vw,80px);margin-top:42px;align-items:start}
+.how{list-style:none;margin:0;padding:0;counter-reset:s}
+.how>li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:14px;padding:22px 0;border-top:1.5px solid var(--rule)}
+.how>li::before{content:counter(s);font:800 30px/1 var(--display);color:var(--accent-deep)}
+.how h3{font-size:23px;line-height:1.2;margin-bottom:6px}
+.how p{color:var(--ink-2)}
+.code{position:relative;margin-top:12px;background:var(--ground);color:#E6E9EE;border-radius:16px;padding:50px 18px 16px;font:14px/1.6 ui-monospace,"SF Mono",Menlo,monospace;overflow-x:auto;white-space:pre}
+.copy{position:absolute;top:10px;right:10px;font:600 13.5px var(--body);border:0;border-radius:9px;padding:7px 12px;background:#2E3540;color:#fff;cursor:pointer}
+.copy:hover{background:#3A4250}
+.copy.ok{background:var(--accent);color:var(--accent-ink)}
+.aside{background:var(--paper);border-radius:26px;padding:26px}
+.aside h3{font-size:22px;margin-bottom:8px}
+.aside p{color:var(--ink-2);font-size:16px}
+.qr{width:150px;height:150px;margin:18px 0 6px;padding:8px;background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.aside .small{font-size:14px;color:var(--mute)}
+details.server{margin-top:34px;border-top:1.5px solid var(--rule);padding-top:22px}
+details.server summary{cursor:pointer;font:700 23px/1.2 var(--display);list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.server summary::-webkit-details-marker{display:none}
+details.server summary::after{content:"+";font-weight:500;color:var(--mute)}
+details.server[open] summary::after{content:"–"}
+details.server .lead{margin-top:10px;font-size:17px}
+@media (max-width:900px){.install-grid{grid-template-columns:1fr}.desk-only{display:none}.aside{padding:20px 22px}.aside .small{font-size:15px;color:var(--ink-2)}}
+
+/* trust */
+.trust{padding:0 0 clamp(72px,10vw,120px)}
+.trust ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(28px,5vw,64px)}
+.trust li{padding:20px 0;border-top:1.5px solid var(--rule)}
+.trust li b{display:block;font:700 20px/1.25 var(--display);margin-bottom:4px}
+.trust li span{color:var(--ink-2)}
+@media (max-width:760px){.trust ul{grid-template-columns:1fr}}
+
+footer{background:var(--ground);color:#AEB5BF;padding:48px 0 calc(48px + env(safe-area-inset-bottom));font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer a{color:#E6E9EE;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .links{display:flex;flex-wrap:wrap;gap:22px}
+.sisters{display:flex;gap:8px;align-items:center}
+.sisters img{width:30px;height:30px;border-radius:8px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ci,.dot{animation:none}
+  .step,.stage .screens img,.pill{transition:none}
+}
+
+/* explain (optional): the app's one idea a visitor must get, as a definition list */
+.legend{padding:clamp(40px,6vw,80px) 0}
+.legend .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.legend dl{margin:0;display:grid;gap:22px}
+.legend dt{display:flex;align-items:center;gap:12px;font:700 22px/1.2 var(--display)}
+.legend dt i{font-style:normal;font:600 14px var(--body);border-radius:99px;padding:4px 12px}
+.legend dd{margin:6px 0 0;color:var(--ink-2);max-width:32em}
+@media (max-width:860px){.legend .wrap{grid-template-columns:1fr}}
+
+/* ── PER APP: the demo's own styles (GrillIt: .grill, .q, .rec, .acts …) and the explain section's chips ── */
+.demo{position:relative;justify-self:center;width:min(440px,100%)}
+.lp{border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px rgba(36,24,58,.08),0 40px 80px -36px rgba(36,24,58,.45)}
+.lp-stage{position:relative;aspect-ratio:390/300;background:#2E2152;overflow:hidden}
+.lp-world{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s}
+.lp-world.swap{opacity:.2}
+.lp-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff;font:600 15px var(--body);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.lp-speed{font:700 13px var(--body);color:#fff;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.4);border-radius:99px;padding:5px 10px;cursor:pointer}
+.lp-speed[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ground)}
+.lp-ana{position:absolute;left:50%;bottom:4%;width:34%;transform:translateX(-50%)}
+.lp-ana svg{width:100%;height:auto;display:block}
+.lp-ana g,.lp-ana path{transition:d .5s ease,transform .5s ease}
+.lp-reward{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(36,24,58,.86);color:#fff;text-align:center;padding:20px}
+.lp-reward[hidden]{display:none}
+.rw-h{font:800 34px/1 var(--display)}
+.rw-xp{font:800 22px var(--body);color:var(--gold)}
+.rw-bar{width:62%;height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}
+.rw-bar i{display:block;height:100%;width:80%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.rw-lvl{font:500 15px var(--body);color:#E9DDF5}
+.rw-again{margin-top:10px;font:700 15px var(--body);border:0;border-radius:12px;padding:11px 18px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.lp-panel{padding:18px 20px 20px;text-align:center}
+.lp-dots{display:flex;gap:6px;justify-content:center}
+.lp-dots i{width:34px;height:6px;border-radius:99px;background:#E7DDF1;transition:background .3s}
+.lp-dots i.on{background:var(--lilac)}
+.lp-n{margin-top:12px;font:600 13.5px var(--body);color:var(--mute)}
+.lp-cue{margin-top:2px;min-height:2.6em;font:700 21px/1.25 var(--body);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.lp-ctl{display:flex;gap:18px;justify-content:center;align-items:center;margin:10px 0 16px}
+.lp-ctl button{width:44px;height:44px;border-radius:50%;border:0;background:#EFE7F7;color:var(--lilac);display:grid;place-items:center;cursor:pointer}
+.lp-ctl button svg{width:20px;height:20px}
+.lp-ctl .lp-play{width:58px;height:58px;background:var(--lilac);color:#fff}
+.lp-ctl .lp-play svg{width:24px;height:24px}
+.lp-worlds{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lp-worlds button{font:600 13.5px var(--body);color:var(--ink-2);background:var(--paper);border:1.5px solid #E2D6EE;border-radius:99px;padding:7px 11px;cursor:pointer}
+.lp-worlds button.on{border-color:var(--lilac);color:var(--lilac);background:#F4EEFA}
+.demo-note{margin-top:14px;font-size:14px;color:var(--mute);text-align:center}
+/* the story's grown-up moments: lilac like Backstage */
+.step.gu time{color:var(--lilac)}
+/* Bodoni is wide: a smaller headline keeps "Big dreams." on one line beside the demo */
+.hero h1{font-size:clamp(46px,6vw,82px)}.hero h1 span{white-space:nowrap}
+/* ── film: the one-minute promo (PROMO.md), shared ── */
+.promo{padding:clamp(64px,9vw,120px) 0 clamp(24px,4vw,48px)}
+.promo-head{max-width:760px;margin-bottom:clamp(28px,4vw,44px)}
+.promo-head .lead{margin-top:18px}
+.promo-frame{position:relative;aspect-ratio:16/9;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:var(--ground);box-shadow:0 30px 80px rgba(21,24,29,.18)}
+.promo-frame video{display:block;width:100%;height:100%;object-fit:cover}
+/* the cover (promo-poster.jpg) draws the play disc and the call to action; the whole frame is the button, and a ring pulses on the disc (promo.js CTA_AT) */
+.promo-play{position:absolute;inset:0;width:100%;border:0;padding:0;margin:0;background:none;border-radius:inherit;cursor:pointer;color:var(--accent-ink);font:600 17px/1 var(--body)}
+.promo-play>svg,.promo-play>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.promo-play::before{content:"";position:absolute;left:11.2%;top:80.09%;width:7.81%;aspect-ratio:1;border-radius:50%;border:3px solid var(--accent);transform:translate(-50%,-50%);opacity:0;animation:promo-ring 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.promo-play::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0;transition:opacity .2s}
+.promo-play:hover::after{opacity:.04}
+.promo-play:hover::before{animation-duration:1.4s}
+.promo-play:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.promo-play[hidden]{display:none}
+@keyframes promo-ring{0%{transform:translate(-50%,-50%) scale(1);opacity:.8}75%,100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.promo-play::before{animation:none}}
+.promo .note{color:var(--mute);font-size:14px;margin-top:14px}
+@media (max-width:560px){.promo-frame{overflow:visible;margin-bottom:72px}.promo-frame video{border-radius:inherit}.promo-play{inset:auto;top:calc(100% + 14px);left:0;width:auto;display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:12px 20px 12px 12px;background:var(--accent);font-size:16px}.promo-play>svg,.promo-play>span{position:static;width:auto;height:auto;overflow:visible;clip:auto}.promo-play>svg{width:26px;height:26px}.promo-play small{font-weight:500;opacity:.75}.promo-play::before,.promo-play::after{display:none}}
+/* ── /film ── */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Balletopia home"><img src="assets/icon-1024.png" alt="" width="34" height="34"><span>Ballet<b>opia</b></span></a>
+    <nav aria-label="Main">
+      <a href="#promo">Film</a>
+      <a href="#story">Mia’s Thursday</a>
+      <a href="#screens">Screens</a>
+      <a href="https://github.com/gadominas/Balletopia">GitHub</a>
+      <a class="btn btn-main" href="#install">Install free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- Hero: the tagline's three beats as the headline, one plain paragraph, two buttons, the facts, and the app's live demo -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span>Little</span><span class="mark">dancers.</span><span>Big dreams.</span></h1>
+      <p class="lead">Your child picks a dance world and follows Teacher Ana through a short lesson that is safe for their age, then earns XP and new outfits. You keep the settings, the shop and the practice tips Backstage, behind a maths question.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Install Balletopia free</a>
+        <a class="btn btn-line" href="#promo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch Mia’s lesson</a>
+      </div>
+      <p class="facts">Free · iPhone and iPad · Runs in the free Scriptable app · A proof of concept: lessons await sign-off by a dance professional · AI optional, for grown-ups, with your own Claude or OpenAI key</p>
+    </div>
+    <!-- PER APP: the live demo (PRODUCT-SITE.md › 2). The app's main job as something a visitor can try in five seconds,
+         playing by itself until they tap, then theirs. Plain HTML, CSS and JS here, with invented content, labelled as an example. -->
+    <div class="demo" id="demo" aria-label="Try a lesson: an example of Balletopia's lesson player">
+      <div class="lp" id="lp">
+        <div class="lp-stage" id="lp-stage">
+          <svg class="lp-world" id="lp-world" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="lp-top"><b>Pliés in parallel</b><button type="button" class="lp-speed" id="lp-speed" aria-pressed="false">0.5×</button></div>
+          <div class="lp-ana" id="lp-ana" aria-hidden="true"></div>
+          <div class="lp-reward" id="lp-reward" hidden>
+            <p class="rw-h">Bravo, Mia!</p>
+            <p class="rw-xp">+20 XP</p>
+            <div class="rw-bar"><i id="rw-fill"></i></div>
+            <p class="rw-lvl">Level 2 · Tutu and tiara unlocked</p>
+            <button type="button" class="rw-again" id="lp-replay">Dance it again</button>
+          </div>
+        </div>
+        <div class="lp-panel">
+          <div class="lp-dots" id="lp-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="lp-n" id="lp-n">Step 1 of 5</p>
+          <p class="lp-cue" id="lp-cue" aria-live="polite">Stand tall like a princess</p>
+          <div class="lp-ctl">
+            <button type="button" id="lp-back" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="lp-play" id="lp-play" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path id="lp-play-ico" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+            <button type="button" id="lp-fwd" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6l6 6-6 6M5 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="lp-worlds" role="group" aria-label="Where shall we dance?">
+            <button type="button" data-w="castle" class="on">Magic Castle</button><button type="button" data-w="meadow">Flower Meadow</button><button type="button" data-w="forest">Enchanted Forest</button><button type="button" data-w="stage">Grand Stage</button>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note">An example lesson for ages 3–4. Tap a world or a step to take over. In the app, a soft waltz plays along.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Film: the one-minute promo (repo-site PROMO.md): a story told with the app's real screens, narrated, with captions -->
+<section class="promo" id="promo">
+  <div class="wrap">
+    <div class="promo-head"><h2>Mia dances a lesson made for her age</h2><p class="lead">Mia is three and a half and dances everywhere. Her mum wanted ballet at home without guessing which steps are safe, and without a shop in reach. Watch Balletopia do both.</p></div>
+    <div class="promo-frame">
+      <video id="promo-vid" src="assets/media/promo.mp4" poster="assets/media/promo-poster.jpg" controls playsinline preload="none" aria-label="Mia picks the Flower Meadow, dances Pliés in parallel with Teacher Ana, her mum opens the grown-ups tip, Mia earns 20 XP and a tutu and tiara, then her mum answers the maths question and opens Backstage">
+        <track kind="captions" src="assets/media/promo.vtt" srclang="en" label="English">
+      </video>
+      <button class="promo-play" id="promo-play" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="currentColor" opacity=".14"/><path d="M12.5 9.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Watch Mia's lesson <small>1:00 · with sound</small></span></button>
+    </div>
+    <p class="note">Balletopia's real screens, recorded in the Scriptable emulator with an invented dancer and sample data; the practice tips are a saved example. The voice is synthetic. A proof of concept: the lessons await sign-off by a dance professional. Not affiliated with Scriptable, Apple, Anthropic or OpenAI.</p>
+  </div>
+</section><!-- /film -->
+
+<!-- Story: a few days of a named, invented person or team using the app, told as steps (it is a sequence). The phone on
+     the left shows each step's screen (bare screens from site-assets.js); on phones each step carries its own screen. -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="story-head">
+      <h2>Mia’s Thursday</h2>
+      <p class="lead">Mia is three and a half, two weeks into First Steps. One lesson after nursery, and five minutes for her mum after bedtime.</p>
+    </div>
+    <div class="story-grid">
+      <div class="stage" aria-hidden="true">
+        <div class="phone"><div class="screens" id="story-screens">
+          <img class="on" width="390" height="844" src="assets/screens/01-home.webp" alt="" data-s="0">
+          <img width="390" height="844" src="assets/screens/02-lesson.webp" alt="" data-s="1">
+          <img width="390" height="844" src="assets/screens/03-reward.webp" alt="" data-s="2">
+          <img width="390" height="844" src="assets/screens/07-wardrobe.webp" alt="" data-s="3">
+          <img width="390" height="844" src="assets/screens/08-gate.webp" alt="" data-s="4">
+          <img width="390" height="844" src="assets/screens/09-progress.webp" alt="" data-s="5">
+        </div></div>
+      </div>
+      <ol class="steps" id="steps">
+        <li class="step on" data-s="0"><time>Thursday, 17:40</time><h3>Today’s lesson is waiting</h3>
+          <p>Mia is back from nursery. The Studio says hello, shows level 1 with 40 XP, and has today’s lesson ready: Pliés in parallel, in the Magic Castle. One tap on Start.</p>
+          <img class="inline-shot" width="390" height="844" src="assets/screens/01-home.webp" alt="The Studio home: Hi, Mia!, 40 XP and today’s lesson, Pliés in parallel, with a Start button." loading="lazy"></li>
+        <li class="step gu" data-s="1"><time>17:43</time><h3>Pliés with Teacher Ana</h3>
+          <p>Teacher Ana shows each step and says it out loud. Mia’s mum opens the tip for grown-ups: at 3–4 the feet stay parallel, no turnout yet.</p>
+          <img class="inline-shot" width="390" height="844" src="assets/screens/02-lesson.webp" alt="The lesson player on step 3 of 5, Bend your knees, it’s a plié, with the tip for grown-ups open." loading="lazy"></li>
+        <li class="step" data-s="2"><time>17:50</time><h3>Bravo, Mia!</h3>
+          <p>Every lesson ends with a bow. Mia gets 20 XP, reaches level 2, and a tutu and tiara arrive in the wardrobe.</p>
+          <img class="inline-shot" width="390" height="844" src="assets/screens/03-reward.webp" alt="The reward: Bravo, Mia!, +20 XP, level 2 and the tutu and tiara, with Try it on." loading="lazy"></li>
+        <li class="step" data-s="3"><time>17:51</time><h3>Dressing up, never shopping</h3>
+          <p>In the wardrobe every outfit shows the XP it still needs. Nothing there is ever bought, and nothing in the Studio has a price.</p>
+          <img class="inline-shot" width="390" height="844" src="assets/screens/07-wardrobe.webp" alt="The wardrobe: the dancer in the castle, the outfits she has and how much XP the others need." loading="lazy"></li>
+        <li class="step gu" data-s="4"><time>17:53</time><h3>“Can I do Bunny Hops?”</h3>
+          <p>The pack has a lock and no price. Tapping it brings up a maths question only a grown-up can answer, naming the pack Mia wants.</p>
+          <img class="inline-shot" width="390" height="844" src="assets/screens/08-gate.webp" alt="The grown-ups gate: What is 6 × 6?, with three answers, naming Bunny Hops and Galops." loading="lazy"></li>
+        <li class="step gu" data-s="5"><time>20:15, after bedtime</time><h3>Backstage, for grown-ups</h3>
+          <p>Her mum answers the question. Backstage shows Mia’s lessons and minutes, the stage for her age with its turnout rule, safety at home, and three practice tips for the week.</p>
+          <img class="inline-shot" width="390" height="844" src="assets/screens/09-progress.webp" alt="Backstage progress: lessons, XP and minutes, the stage for ages 3–4 with its turnout rule, and practice tips." loading="lazy"></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Screens: every labelled card from docs/screenshots, as written by site-assets.js, in shot order -->
+<section class="strip" id="screens" aria-label="Screens">
+  <div class="wrap strip-head">
+    <h2>Every screen</h2>
+    <div class="strip-nav"><button type="button" id="prev" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="More screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Screenshots, scroll sideways">
+    <img src="assets/cards/01-home.webp" width="360" height="840" alt="Today's lesson, ready: Level, today's lesson and the chosen world, one tap to start." loading="lazy">
+    <img src="assets/cards/02-lesson.webp" width="360" height="840" alt="Dance in any world: Teacher Ana in the castle, with 0.5× speed and a tip for grown-ups." loading="lazy">
+    <img src="assets/cards/03-reward.webp" width="360" height="840" alt="+20 XP and a new outfit: Every lesson ends with a bow, points and sometimes a new tutu." loading="lazy">
+    <img src="assets/cards/04-lessons.webp" width="360" height="840" alt="Packs for their age only: A locked pack sends the child to a grown-up. No prices, ever." loading="lazy">
+    <img src="assets/cards/05-pack.webp" width="360" height="840" alt="Gold stars along the way: Lessons grouped from warm-up to cool-down, each about 8 minutes." loading="lazy">
+    <img src="assets/cards/06-worlds.webp" width="360" height="840" alt="Four dance worlds: A castle, a meadow, a forest or a grand stage: the child picks." loading="lazy">
+    <img src="assets/cards/07-wardrobe.webp" width="360" height="840" alt="Outfits earned by dancing: Outfits unlock with XP. Nothing in the wardrobe is ever bought." loading="lazy">
+    <img src="assets/cards/08-gate.webp" width="360" height="840" alt="Grown-ups only: Settings, messages and payments sit behind a maths question." loading="lazy">
+    <img src="assets/cards/09-progress.webp" width="360" height="840" alt="The turnout rule for their age: Progress, safety at home and ✦ AI practice tips for the week." loading="lazy">
+    <img src="assets/cards/10-shop.webp" width="360" height="840" alt="Packs, bought once: Contents, a free preview lesson and one price for the whole family." loading="lazy">
+    <img src="assets/cards/11-ask.webp" width="360" height="840" alt="Ask a ballerina: Questions about technique and safety, answered by professionals." loading="lazy">
+    <img src="assets/cards/12-reviews.webp" width="360" height="840" alt="Video reviews: A ballerina marks up a practice video, forced turnout first." loading="lazy">
+    <img src="assets/cards/13-plan.webp" width="360" height="840" alt="Plans: Switch plans to see what changes. The demo charges nothing." loading="lazy">
+    <img src="assets/cards/14-launch.webp" width="360" height="840" alt="Launch screen: The tutu draws itself, then the sparkle and the stage light up." loading="lazy">
+    <img src="assets/cards/15-settings.webp" width="360" height="840" alt="Settings: Colours, layout and text size, the dancer's name, age band and music." loading="lazy">
+    <img src="assets/cards/16-ai-settings.webp" width="360" height="840" alt="Your own AI key: Claude or OpenAI, kept in the Keychain; every token counted." loading="lazy">
+    <img src="assets/cards/17-update.webp" width="360" height="840" alt="Updates itself: New versions arrive with their three best changes." loading="lazy">
+    <img src="assets/cards/18-dark.webp" width="360" height="840" alt="Dark mode: Follows the iPhone, or pick one of six palettes." loading="lazy">
+    <img class="wide" src="assets/cards/19-widget.webp" width="360" height="331" alt="Home Screen widget: Level, today's lesson and the next outfit, one tap away." loading="lazy">
+  </div>
+</section>
+
+<!-- Install: the README's Install section, word for word in substance (INSTALL-GUIDE.md), with Copy and a QR code -->
+<section class="install" id="install">
+  <div class="wrap">
+    <h2>Install in two minutes</h2>
+    <p class="lead" style="margin-top:18px">Balletopia runs inside Scriptable, a free app for iPhone and iPad. Then a clear space on a non-slip floor; a Claude or OpenAI key only if you want practice tips.</p>
+    <div class="install-grid">
+      <div>
+        <ol class="how">
+          <li><div><h3>Get Scriptable</h3><p>Free on the <a href="https://apps.apple.com/app/scriptable/id1405459188">App Store</a>, for iPhone and iPad.</p></div></li>
+          <li><div><h3>Paste the installer</h3><p>In Scriptable, tap <b>+</b>, paste these two lines, name the script <i>Balletopia Installer</i> and tap ▶.</p>
+            <div class="code" id="loader"><button class="copy" type="button" data-copy="loader">Copy</button>const code = await new Request("https://raw.githubusercontent.com/gadominas/Balletopia/main/install.js").loadString();
+await eval("(async () => {" + code + "\n})()");</div></div></li>
+          <li><div><h3>Open Balletopia</h3><p>Tap <b>Open Balletopia</b>. Tap Grown-ups, answer the maths question, then set your dancer’s name and age band in Settings › Dancer.</p></div></li>
+        </ol>
+      </div>
+      <aside class="aside">
+        <div class="desk-only"><h3>On a computer?</h3>
+        <p>Scan this with your iPhone's camera to open these steps there.</p>
+        <img class="qr" src="assets/qr-install.svg" alt="QR code linking to this install section" width="150" height="150"></div>
+        <p class="small">Updates arrive inside the app: Balletopia offers each new version with its three best changes. Your dancer's progress, settings and keys are kept.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy: four plain statements, each true of the app as it is (the README's Privacy and security section) -->
+<section class="trust" id="privacy">
+  <div class="wrap">
+    <h2>Made for children, kept for grown-ups</h2>
+    <ul>
+      <li><b>Nothing for sale in the Studio</b><span>The child’s screens have no prices, no buy buttons, no messages and no settings. Those are Backstage, behind a maths question.</span></li>
+      <li><b>The name stays on the iPhone</b><span>The dancer’s name, age band and progress are saved in iCloud Drive or on the iPhone. Practice tips send the age band and lesson names, never the name.</span></li>
+      <li><b>No uploads, no accounts</b><span>This proof of concept sends no video and no question anywhere, and needs no sign-in. Ask and Reviews only save on the iPhone.</span></li>
+      <li><b>AI only when a grown-up asks</b><span>Practice tips are written with your own Claude or OpenAI key, kept in the iOS Keychain and sent only to its provider. Children never see AI.</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/gadominas/Balletopia">GitHub</a>
+      <a href="https://github.com/gadominas/Balletopia/blob/main/CHANGELOG.md">What's new</a>
+      <a href="https://github.com/gadominas/Balletopia/blob/main/docs/BLUEPRINTS.md">Built with app-blueprints</a>
+    </div>
+    <div class="sisters" aria-label="More apps like this">
+      <span>More apps like this</span>
+      <a href="https://github.com/gadominas/Reading-Stars"><img src="https://raw.githubusercontent.com/gadominas/Reading-Stars/main/docs/icon-1024.png" alt="Reading Stars"></a>
+      <a href="https://github.com/gadominas/GrillIt"><img src="https://raw.githubusercontent.com/gadominas/GrillIt/main/docs/icon-1024.png" alt="GrillIt"></a>
+      <a href="https://github.com/gadominas/BlogPulse"><img src="https://raw.githubusercontent.com/gadominas/BlogPulse/main/docs/icon-1024.png" alt="BlogPulse"></a>
+      <a href="https://github.com/gadominas/VisionX"><img src="https://raw.githubusercontent.com/gadominas/VisionX/main/docs/icon-1024.png" alt="VisionX"></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s) { return document.querySelector(s); };
+
+  // top bar: a hairline once the page scrolls
+  var bar = $('#bar');
+  addEventListener('scroll', function () { bar.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+
+  // ── PER APP: the live demo. Starts when on screen; stops playing by itself the moment a visitor taps; Reduce Motion
+  //    shows it still, ready to tap. GrillIt's is the reference (a question, its recommended answer, the card filling up).
+  (function () {
+    var demo = document.getElementById('demo'); if (!demo) return;
+    var W = { castle: '<rect width="390" height="300" fill="#2E2152"/><circle cx="40" cy="40" r="2" fill="#FFF3C4"/><circle cx="92" cy="22" r="1.6" fill="#FFF3C4"/><circle cx="150" cy="54" r="2.2" fill="#FFF3C4"/><circle cx="226" cy="28" r="1.6" fill="#FFF3C4"/><circle cx="268" cy="70" r="2" fill="#FFF3C4"/><circle cx="368" cy="110" r="1.8" fill="#FFF3C4"/><circle cx="18" cy="120" r="1.6" fill="#FFF3C4"/><circle cx="320" cy="58" r="26" fill="#FFF3C4"/><circle cx="333" cy="50" r="24" fill="#2E2152"/><path d="M0 232 Q100 200 200 226 T390 214 V300 H0Z" fill="#3D2C6B"/><rect x="150" y="120" width="90" height="112" fill="#5B4396"/><rect x="150" y="110" width="12" height="12" fill="#5B4396"/><rect x="172" y="110" width="12" height="12" fill="#5B4396"/><rect x="206" y="110" width="12" height="12" fill="#5B4396"/><rect x="228" y="110" width="12" height="12" fill="#5B4396"/><rect x="122" y="96" width="34" height="136" fill="#6A51A8"/><rect x="234" y="96" width="34" height="136" fill="#6A51A8"/><rect x="181" y="78" width="28" height="54" fill="#6A51A8"/><polygon points="117,96 139,56 161,96" fill="#FF8FB8"/><polygon points="229,96 251,56 273,96" fill="#FF8FB8"/><polygon points="177,78 195,42 213,78" fill="#FF8FB8"/><path d="M139 56 V40 L152 45 L139 50" stroke="#FFF3C4" stroke-width="2" fill="#F7C948"/><path d="M251 56 V40 L264 45 L251 50" stroke="#FFF3C4" stroke-width="2" fill="#F7C948"/><rect x="133" y="120" width="12" height="18" rx="6" fill="#F7C948"/><rect x="245" y="120" width="12" height="18" rx="6" fill="#F7C948"/><rect x="189" y="92" width="12" height="16" rx="6" fill="#F7C948"/><path d="M178 232 V202 Q195 184 212 202 V232Z" fill="#2A1E44"/><path d="M0 246 Q120 232 200 244 T390 240 V300 H0Z" fill="#241A40"/>', meadow: '<rect width="390" height="300" fill="#BFE6F5"/><circle cx="70" cy="62" r="32" fill="#F7C948"/><ellipse cx="250" cy="56" rx="44" ry="16" fill="#FFFFFF"/><ellipse cx="282" cy="46" rx="28" ry="14" fill="#FFFFFF"/><ellipse cx="160" cy="96" rx="30" ry="11" fill="#FFFFFF"/><path d="M0 190 Q90 140 190 176 T390 160 V300 H0Z" fill="#9ED38A"/><path d="M0 236 Q110 200 220 228 T390 214 V300 H0Z" fill="#74BE62"/><circle cx="40" cy="250" r="6" fill="#FF8FB8"/><circle cx="40" cy="250" r="2.4" fill="#F7C948"/><circle cx="86" cy="270" r="7" fill="#FFFFFF"/><circle cx="86" cy="270" r="2.6" fill="#F7C948"/><circle cx="130" cy="244" r="6" fill="#C77DFF"/><circle cx="130" cy="244" r="2.4" fill="#F7C948"/><circle cx="262" cy="262" r="7" fill="#FF8FB8"/><circle cx="262" cy="262" r="2.6" fill="#F7C948"/><circle cx="306" cy="240" r="6" fill="#FFFFFF"/><circle cx="306" cy="240" r="2.4" fill="#F7C948"/><circle cx="350" cy="274" r="7" fill="#C77DFF"/><circle cx="350" cy="274" r="2.6" fill="#F7C948"/><circle cx="22" cy="200" r="5" fill="#FF8FB8"/><circle cx="368" cy="196" r="5" fill="#FFFFFF"/><path d="M318 120 q6 -10 12 0 q6 -10 12 0 q-6 8 -12 4 q-6 4 -12 -4z" fill="#FF8FB8"/>', forest: '<rect width="390" height="300" fill="#1E3F38"/><polygon points="20,240 60,110 100,240" fill="#2A5A4B"/><polygon points="90,240 140,80 190,240" fill="#2A5A4B"/><polygon points="220,240 268,90 316,240" fill="#2A5A4B"/><polygon points="300,240 344,120 388,240" fill="#2A5A4B"/><rect x="0" y="236" width="390" height="64" fill="#173229"/><rect x="34" y="210" width="12" height="40" fill="#4A3326"/><polygon points="-6,224 40,96 86,224" fill="#2F7A5C"/><rect x="344" y="210" width="12" height="40" fill="#4A3326"/><polygon points="304,224 350,92 396,224" fill="#2F7A5C"/><path d="M96 262 q14 -22 28 0z" fill="#E2574C"/><rect x="106" y="262" width="8" height="12" fill="#F4E9DA"/><circle cx="104" cy="254" r="2" fill="#FFFFFF"/><circle cx="114" cy="252" r="2" fill="#FFFFFF"/><path d="M276 266 q10 -16 20 0z" fill="#E2574C"/><rect x="283" y="266" width="6" height="9" fill="#F4E9DA"/><circle cx="78" cy="160" r="3" fill="#F7E37A"/><circle cx="190" cy="120" r="2.6" fill="#F7E37A"/><circle cx="300" cy="170" r="3" fill="#F7E37A"/><circle cx="236" cy="200" r="2.4" fill="#F7E37A"/><circle cx="140" cy="196" r="2.4" fill="#F7E37A"/><circle cx="358" cy="80" r="2.6" fill="#F7E37A"/>', stage: '<rect width="390" height="300" fill="#1A1324"/><polygon points="160,0 230,0 300,250 90,250" fill="#FFF1C7" opacity=".16"/><rect x="0" y="232" width="390" height="68" fill="#6B4423"/><rect x="0" y="232" width="390" height="6" fill="#4E3018"/><circle cx="60" cy="244" r="3" fill="#F7C948"/><circle cx="130" cy="244" r="3" fill="#F7C948"/><circle cx="200" cy="244" r="3" fill="#F7C948"/><circle cx="270" cy="244" r="3" fill="#F7C948"/><circle cx="340" cy="244" r="3" fill="#F7C948"/><path d="M0 0 H96 Q66 140 84 300 H0Z" fill="#A3264A"/><path d="M30 20 Q24 150 34 300 M60 20 Q50 150 60 300" stroke="#7E1A38" stroke-width="4" fill="none"/><path d="M390 0 H294 Q324 140 306 300 H390Z" fill="#A3264A"/><path d="M360 20 Q366 150 356 300 M330 20 Q340 150 330 300" stroke="#7E1A38" stroke-width="4" fill="none"/><rect x="0" y="0" width="390" height="26" fill="#7E1A38"/><circle cx="26" cy="26" r="13" fill="#7E1A38"/><circle cx="78" cy="26" r="13" fill="#7E1A38"/><circle cx="130" cy="26" r="13" fill="#7E1A38"/><circle cx="182" cy="26" r="13" fill="#7E1A38"/><circle cx="234" cy="26" r="13" fill="#7E1A38"/><circle cx="286" cy="26" r="13" fill="#7E1A38"/><circle cx="338" cy="26" r="13" fill="#7E1A38"/><circle cx="390" cy="26" r="13" fill="#7E1A38"/><rect x="0" y="22" width="390" height="3" fill="#F7C948"/>' };
+    var POSE = {
+      stand: { legs: 'M55 92 L54 168 M65 92 L66 168', arms: 'M50 46 Q40 70 54 84 M70 46 Q80 70 66 84', t: 'translate(0,0)' },
+      plie: { legs: 'M55 100 L44 136 L52 170 M65 100 L76 136 L68 170', arms: 'M50 54 Q30 76 58 80 M70 54 Q90 76 62 80', t: 'translate(0,8)' },
+      up: { legs: 'M56 88 L57 166 M64 88 L63 166', arms: 'M51 44 Q36 14 56 6 M69 44 Q84 14 64 6', t: 'translate(0,-4)' },
+      bow: { legs: 'M55 92 L54 168 M65 92 L66 168', arms: 'M50 50 Q34 70 44 88 M70 50 Q86 70 76 88', t: 'rotate(12 60 92)' }
+    };
+    // Pliés in parallel, ages 3–4: Teacher Ana's five steps as in the app (technique, 3–4, then the bow)
+    var STEPS = [['Stand tall like a princess', 'stand'], ['Feet side by side, like train tracks', 'stand'], ['Bend your knees, it’s a plié!', 'plie'], ['Stretch up tall and reach for the stars', 'up'], ['Bow to say thank you', 'bow']];
+    var $ = function (id) { return document.getElementById(id); };
+    var world = $('lp-world'), ana = $('lp-ana'), cue = $('lp-cue'), n = $('lp-n'), dots = [].slice.call(document.querySelectorAll('#lp-dots i'));
+    var reward = $('lp-reward'), fill = $('rw-fill'), playIco = $('lp-play-ico'), playBtn = $('lp-play'), speed = $('lp-speed');
+    var chips = [].slice.call(document.querySelectorAll('.lp-worlds button'));
+    ana.innerHTML = '<svg viewBox="0 0 120 180"><ellipse cx="60" cy="172" rx="26" ry="5" fill="#000" opacity=".3"/><path id="ana-legs" stroke="#F5C6D3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="ana-body"><path id="ana-arms" stroke="#E2AE8A" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M51 40 Q60 36 69 40 L67 76 L53 76 Z" fill="#C9B6F2"/><path d="M46 76 Q60 70 74 76 L82 94 Q60 87 38 94 Z" fill="#FF8FB8"/><rect x="57" y="32" width="6" height="8" fill="#E2AE8A"/><circle cx="60" cy="24" r="11" fill="#E2AE8A"/><path d="M49 24 Q49 12 60 12 Q71 12 71 24 Q68 17 60 17 Q52 17 49 24Z" fill="#3B2418"/><circle cx="60" cy="9" r="6" fill="#3B2418"/></g></svg>';
+    var i = 0, playing = false, slow = false, timer = null, auto = true, autoWorld = false, cur = 'castle';
+    function setWorld(w, quick) {
+      cur = w;
+      chips.forEach(function (c) { c.classList.toggle('on', c.dataset.w === w); c.setAttribute('aria-pressed', c.dataset.w === w); });
+      if (quick) { world.innerHTML = W[w]; return; }
+      world.classList.add('swap');
+      setTimeout(function () { world.innerHTML = W[w]; world.classList.remove('swap'); }, reduce ? 0 : 180);
+    }
+    function show() {
+      var s = STEPS[i], p = POSE[s[1]];
+      document.getElementById('ana-legs').setAttribute('d', p.legs);
+      document.getElementById('ana-arms').setAttribute('d', p.arms);
+      document.getElementById('ana-body').setAttribute('transform', p.t);
+      cue.textContent = s[0]; n.textContent = 'Step ' + (i + 1) + ' of 5';
+      dots.forEach(function (d, k) { d.classList.toggle('on', k <= i); });
+    }
+    function setPlaying(on) {
+      playing = on; clearTimeout(timer);
+      playIco.setAttribute('d', on ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5.5v13l11-6.5z');
+      playBtn.setAttribute('aria-label', on ? 'Pause' : 'Play');
+      if (on) tick();
+    }
+    function tick() { timer = setTimeout(function () { next(); if (playing && reward.hidden) tick(); }, slow ? 4400 : 2200); }
+    function next() {
+      if (i < 4) { i++; show(); if (auto && i === 2 && !autoWorld) { autoWorld = true; setWorld('meadow'); } return; }
+      finish();
+    }
+    function finish() {
+      setPlaying(false); reward.hidden = false; fill.style.width = '80%';
+      setTimeout(function () { fill.style.width = '100%'; }, 60);   // 40 of 50 XP, then +20: level 2
+      if (auto) setTimeout(function () { if (auto) replay(true); }, 5200);
+    }
+    function replay(keepAuto) {
+      reward.hidden = true; i = 0; show();
+      if (keepAuto) { autoWorld = false; setWorld('castle'); }
+      setPlaying(true);
+    }
+    function takeOver() { if (auto) { auto = false; } }
+    demo.addEventListener('pointerdown', takeOver, true);
+    demo.addEventListener('keydown', takeOver, true);
+    $('lp-fwd').addEventListener('click', function () { setPlaying(false); next(); });
+    $('lp-back').addEventListener('click', function () { setPlaying(false); if (i > 0) { i--; show(); } });
+    playBtn.addEventListener('click', function () { if (!reward.hidden) return replay(); setPlaying(!playing); });
+    $('lp-replay').addEventListener('click', function () { replay(); });
+    speed.addEventListener('click', function () { slow = !slow; speed.setAttribute('aria-pressed', slow); if (playing) setPlaying(true); });
+    chips.forEach(function (c) { c.addEventListener('click', function () { setWorld(c.dataset.w); }); });
+    setWorld('castle', true); show(); setPlaying(false);
+    if (!reduce) {
+      new IntersectionObserver(function (es, o) {
+        if (es[0].isIntersecting) { o.disconnect(); if (auto) setTimeout(function () { if (auto) setPlaying(true); }, 600); }
+      }, { threshold: .5 }).observe(demo);
+    }
+  })();
+
+  // ── film: the promo plays with sound, by a tap only (the button, or the cover itself); captions follow the browser's choice ──
+  (function () {
+    var v = document.getElementById('promo-vid'), b = document.getElementById('promo-play');
+    if (!v || !b) return;
+    v.removeAttribute('controls');
+    var on = false;
+    function go() { if (on) return; on = true; b.hidden = true; v.setAttribute('controls', ''); }
+    function play() { go(); v.muted = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    b.addEventListener('click', play);
+    v.addEventListener('click', function () { if (!on) play(); });
+    v.addEventListener('play', go);
+    var intro = document.getElementById('vid');
+    v.addEventListener('play', function () { if (intro && !intro.paused) intro.pause(); });
+  })();
+  // ── /film ──
+  // ── story: the phone shows the step you're reading ──
+  var steps = [].slice.call(document.querySelectorAll('.step')), shots = [].slice.call(document.querySelectorAll('#story-screens img'));
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var s = e.target.dataset.s;
+      steps.forEach(function (x) { x.classList.toggle('on', x === e.target); });
+      shots.forEach(function (x) { x.classList.toggle('on', x.dataset.s === s); });
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(function (s) { io.observe(s); });
+
+  // ── screens strip ──
+  var rail = $('#rail');
+  var by = function () { return Math.min(rail.clientWidth * .8, 900); };
+  $('#prev').addEventListener('click', function () { rail.scrollBy({ left: -by(), behavior: reduce ? 'auto' : 'smooth' }); });
+  $('#next').addEventListener('click', function () { rail.scrollBy({ left: by(), behavior: reduce ? 'auto' : 'smooth' }); });
+
+  // ── copy buttons ──
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = document.getElementById(b.dataset.copy), text = box.textContent.replace(/^Copy|^Copied/, '').trim();
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+        b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1800);
+      }, function () { var r = document.createRange(); r.selectNodeContents(box); var s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
