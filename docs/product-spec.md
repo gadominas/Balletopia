@@ -1,6 +1,6 @@
 # Product spec
 
-> Status: **draft**, derived from the [strategic blueprint](source/strategic-blueprint.md). Requirements use MUST / SHOULD / MAY. Items marked **[gap]** aren't covered by the source and need a decision. They are collected in [open-questions.md](open-questions.md).
+> Status: **draft**, derived from the [strategic blueprint](source/strategic-blueprint.md). Requirements use MUST / SHOULD / MAY. Items marked **[gap]** aren't covered by the source and need a decision. Items marked **[proposed]** are this doc's suggestions, not the source's. They are collected in [open-questions.md](open-questions.md).
 
 ## 1. Product in one sentence
 
@@ -13,7 +13,7 @@ Balletopia is a parent-guided mobile app that teaches safe, age-appropriate clas
 | Child (dancer) | Ages 3–10 | Short, playful lessons; minimal text; large touch targets; clear audio and visual cues; a sense of choice and reward. |
 | Parent (guide, payer) | Parent or guardian | Progress tracking, payment, asking a professional, uploading practice videos, curriculum overview, privacy controls. |
 | Ballerina (reviewer, teacher) | Professional classical ballerina from the curated network | Queue of questions and videos to review, annotation tools, payout. Records lessons on green screen. |
-| Operator (Balletopia staff) | Internal | Content pipeline, reviewer vetting, moderation, compliance, support. |
+| Operator (Balletopia staff) **[proposed]** | Internal | Content pipeline, reviewer vetting, moderation, compliance, support. |
 
 ## 3. Two separate experiences
 
@@ -59,7 +59,7 @@ Rules for every mode:
 - Communication MUST stay inside the app's walled garden. There are no direct contact details or external channels between families and ballerinas.
 - Child videos MUST be encrypted in transit and at rest, and uploaded only after Verifiable Parental Consent.
 - The source calls the workflow "heavily monitored". Who moderates, and how, is **[gap]**.
-- The parent submits. The child doesn't submit directly.
+- **[proposed]** The parent submits. The child doesn't submit directly. (The source puts the Q&A and upload queue in Backstage.)
 
 Not defined in the source **[gap]**: review turnaround time (SLA), what an annotation contains (drawn overlays, timestamps, voice-over), how ballerinas are matched, whether unused reviews roll over, and the reviewer pay model.
 
@@ -75,8 +75,8 @@ Not defined in the source **[gap]**: review turnaround time (SLA), what an annot
 
 See [monetization.md](monetization.md). In summary: three tiers at USD 14.99, 39.99 and 99.99 a month. Billing through RevenueCat, with Family Sharing so one purchase covers the household's children.
 
-## 8. Out of scope (stated or implied by the source)
+## 8. Out of scope
 
-- Pointe work, which the app must actively warn against for this age group.
-- Public social features, a feed, or child-to-child communication.
-- Ballerina social posts that identify children. See [go-to-market.md](go-to-market.md) for the open tension.
+- Pointe work, which the app must actively warn against for this age group (stated in the source).
+- Ballerina social posts that identify children (the source says children's identities must be protected). See [go-to-market.md](go-to-market.md) for the open tension.
+- **[gap]** Community features. The source criticises RAD Video for having no "community engagement" but doesn't say what community Balletopia should have. Any community feature has to fit the walled garden and the ban on leaderboards.

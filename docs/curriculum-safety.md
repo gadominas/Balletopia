@@ -11,8 +11,8 @@ Turnout is the outward rotation of the legs from the hip, and it defines classic
 | Phase | Ages (as stated) | Turnout rule | Example content |
 |---|---|---|---|
 | 1. Parallel foundation | 3–4 | **No turnout.** Every movement is in parallel. | Pliés and tendus in parallel. |
-| 2. Introducing rotation | 4–6 | Rotation introduced gradually, **mainly through non-weight-bearing exercises** (for example on the floor). In standing work, first position at **a natural 45° at most**. | Non-weight-bearing rotation exercises; gentle standing first position. |
-| 3. Developing turnout | 7–10 | First position at **90°** may be expected and practised. | Standing barre-style work at 90° first position. |
+| 2. Introducing rotation | 4–6 | Rotation introduced gradually, **mainly through non-weight-bearing exercises** (for example on the floor, *proposed*). In standing work, first position at **a natural 45° at most**. | Non-weight-bearing rotation exercises; gentle standing first position. *(examples proposed)* |
+| 3. Developing turnout | 7–10 | First position at **90°** may be expected and practised. | Standing work at 90° first position. *(example proposed)* |
 | Not allowed | Under 12 at the earliest | **No pointe work.** It needs bone maturity that usually doesn't arrive before 12 at the earliest. | Parents are told explicitly. |
 
 ## Ambiguities to settle at sign-off
@@ -23,6 +23,8 @@ Turnout is the outward rotation of the legs from the hip, and it defines classic
 4. **Progression criteria:** decide what a child must show before moving up a phase, and who decides (the parent, a reviewer or the app).
 
 ## Product rules that follow
+
+> Proposed by this doc, apart from the parent pointe warning and the attention span, which come from the source. Confirm these at sign-off.
 
 - Lessons MUST be tagged with a phase. The Studio MUST NOT offer a lesson above the child's phase.
 - A lesson that uses rotation SHOULD include an on-screen cue showing the correct, safe angle and what cheating looks like (knees twisting, feet rolling in).

@@ -44,6 +44,7 @@ The things the source material doesn't settle, gets wrong or leaves contradictor
 | L4 | Retention, storage location and reviewer access policy for child videos. |
 | L5 | Safeguarding and background checks for ballerinas who see children's videos. |
 | L6 | Google Play Families Policy. |
+| L7 | App Store 1.3 says Kids Category apps "may not send personally identifiable information ... to third parties". **Do child videos sent to contracted ballerinas count?** This affects the core feature and needs counsel (for example, ballerinas as the company's processors rather than third parties). |
 
 ## Brand
 

@@ -26,9 +26,11 @@
 | Parents who see long-term benefits | 81% | Unverified |
 | Clubs using monthly subscriptions | 48% | Probably source [2] (classforkids.com) |
 
-**Takeaway:** parents already pay around USD 85 a month for a single activity, and subscriptions are becoming normal. A USD 14.99–99.99 app is cheaper than studio tuition.
+**Takeaway:** if these figures hold, families already pay real money for one activity (USD 1,016 a year averages about USD 85 a month), and monthly subscriptions are becoming normal. The blueprint's argument is that the app is cheaper than **private studio tuition**, not cheaper than average activity spend. The Elite tier, at USD 99.99, costs more than that average.
 
 ## Competitors
+
+> The strengths and weaknesses below, including the bugs, billing problems and churn, come from the blueprint and **have not been checked**. Verify them before any public comparison with these named companies.
 
 | Platform | Strengths | Weaknesses | Audience | Gap Balletopia fills |
 |---|---|---|---|---|

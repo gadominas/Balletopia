@@ -30,7 +30,7 @@ Goal: remove the risks that would force a rebuild or a rename.
 - [ ] Studio: lessons by phase, dance worlds, XP and avatar
 - [ ] Backstage: parental gate, child profiles, progress, subscription
 - [ ] RevenueCat billing and Family Sharing
-- [ ] VPC flow, even though Basic collects no child video, so the flow is ready for Pro
+- [ ] VPC flow, scoped by counsel. Basic may still collect children's personal data (profiles, progress, persistent identifiers), and the same flow is needed for Pro uploads.
 
 **Gate:** App Store Kids Category review passed; first paying families in the launch market.
 

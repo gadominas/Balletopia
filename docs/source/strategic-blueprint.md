@@ -1,6 +1,6 @@
 # Source: Comprehensive Strategic Blueprint (verbatim)
 
-> This is the original strategy text, kept as it was supplied. Only the two tables were converted to Markdown tables. The wording has not been changed, so errors in the original remain. They are listed in [../open-questions.md](../open-questions.md), for example the "Rule 24.3" reference, the mismatched citations and the truncated feedback-engine section. The structured docs in `docs/` are derived from this file. Where they differ, the structured docs explain why.
+> This is the original strategy text, kept as it was supplied. Formatting changes only: the section titles became Markdown headings, the two tables became Markdown tables, the sources became a numbered list, and one editorial note (in italics) marks where the feedback section ends. The wording has not been changed, so errors in the original remain. They are listed in [../open-questions.md](../open-questions.md), for example the "Rule 24.3" reference, the mismatched citations and the truncated feedback-engine section. The structured docs in `docs/` are derived from this file. Where they differ, the structured docs explain why.
 
 ---
 
@@ -51,7 +51,7 @@ The core value proposition of the application is connecting young students and t
 
 To achieve this, the platform will utilize a multi-modal Q&A and feedback engine:
 
-> *[Source text ends here. The list of modalities was missing from the supplied copy.]*
+> *[Editorial note: the supplied copy of this section ends here. The list of modes is missing.]*
 
 ### Parent-Guided UX/UI and Gamified Engagement Mechanics
 

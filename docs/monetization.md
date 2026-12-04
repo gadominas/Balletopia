@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | Basic | Petite | USD 14.99 | Full green-screen curriculum, dance worlds, avatar and XP | Close to zero: hosting and CDN bandwidth |
 | Pro | Première | USD 39.99 | Basic + **unlimited text Q&A** + **1 annotated video review a month** | Ballerina pay for text answers and 1 review |
-| Elite | Étoile | USD 99.99 | Basic + **unlimited text Q&A** + **4 annotated video reviews a month** (weekly) | Ballerina pay for text answers and 4 reviews |
+| Elite | Étoile | USD 99.99 | Basic + **unlimited text Q&A** + **4 annotated video reviews a month** (weekly) | Ballerina pay for 4 reviews (the source lists only the reviews; unlimited text Q&A also costs money) |
 
 \* **This mapping is an inference.** The naming report proposes tiers called Petite / Première / Étoile but doesn't say which goes with which price. The same report also lists "Étoile" among the crowded names to avoid, so check it before using it even as a tier name.
 
@@ -23,7 +23,7 @@
 The source gives prices and what drives costs, but no numbers. These are needed:
 
 - Ballerina pay for each video review and each text answer, and how often subscribers actually ask questions.
-- Store fees: 15% under small-business or second-year subscription rates, otherwise 30%.
+- Store fees for Apple and Google. The usual reference is 15% for small developers and second-year subscriptions, otherwise 30%. **Verify current terms per store and region.**
 - Elite margin: 4 reviews a month at, say, USD X each, plus unlimited Q&A. "Unlimited" text Q&A carries open-ended cost and may need a fair-use limit.
 - Reviewer capacity: how many reviews each ballerina can do a week, which caps how many Pro and Elite subscribers there can be.
 - Whether there are annual plans or a free trial.
