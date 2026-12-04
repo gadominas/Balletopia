@@ -1,0 +1,31 @@
+{
+  "name": "Balletopia",
+  "accent": "#FF8FB8",
+  "headline": [
+    "Little",
+    "dancers.",
+    "Big dreams."
+  ],
+  "headlineSize": 78,
+  "sentence": "A child picks a dance world and follows Teacher Ana through a lesson that is safe for their age. Grown-ups keep the settings, the shop and the questions Backstage.",
+  "shots": [
+    {
+      "card": "02-lesson.png"
+    },
+    {
+      "card": "01-home.png"
+    }
+  ],
+  "motif": {
+    "x": 448,
+    "y": 500,
+    "w": 118,
+    "rotate": 0,
+    "front": true,
+    "svg": "<svg viewBox='40 40 160 180' xmlns='http://www.w3.org/2000/svg'><path d='M70 186 H170 M92 200 H148' stroke='#B9A9CC' stroke-opacity='.75' stroke-width='9' stroke-linecap='round' fill='none'/><path d='M86 166 H154' stroke='#F7C948' stroke-width='9' stroke-linecap='round'/><path d='M96 66 Q120 56 144 66 L134 110 Q162 114 188 126 L173 142 L157 132 L140 146 L120 134 L100 146 L83 132 L67 142 L52 126 Q78 114 106 110 Z' fill='none' stroke='#FFF7FB' stroke-width='11' stroke-linejoin='round'/><path d='M106 110 Q78 114 52 126 L67 142 L83 132 L100 146 L120 134 L140 146 L157 132 L173 142 L188 126 Q162 114 134 110 Z' fill='{accent}'/><path d='M176 50 L181 63 L194 68 L181 73 L176 86 L171 73 L158 68 L171 63 Z' fill='#FFF7FB'/></svg>"
+  },
+  "benefit": "Safe ballet at home, for each age, with grown-ups in charge",
+  "steps": "Pick a dance world. Dance today's lesson with Teacher Ana. Earn XP and new outfits.",
+  "facts": "Free · iPhone and iPad · Runs in the free Scriptable app · A proof of concept: lessons await sign-off by a dance professional · AI optional, for grown-ups, with your own Claude or OpenAI key",
+  "bannerAlt": "Two iPhone screens show Teacher Ana dancing in the Magic Castle with a tip for grown-ups, and the Studio home with today's lesson, beside a pink tutu with a sparkle."
+}

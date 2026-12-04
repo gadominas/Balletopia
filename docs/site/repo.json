@@ -1,0 +1,11 @@
+{
+  "description": "Little dancers. Big dreams. A proof of concept for an iPhone ballet app, built in Scriptable: safe lessons by age in four dance worlds for the child, and a Backstage behind a maths gate for grown-ups.",
+  "homepage": "https://github.com/gadominas/Balletopia#install",
+  "topics": ["scriptable", "scriptable-app", "ios", "iphone", "javascript", "app-blueprints", "ballet", "kids", "dance", "education", "parental-controls", "proof-of-concept", "ai", "claude", "openai"],
+  "install": {
+    "repo": "gadominas/Balletopia",
+    "branch": "main",
+    "kept": "Your dancer's progress, settings and keys are kept.",
+    "firstRun": "Tap Grown-ups, answer the maths question, then set your dancer's name and age band in Settings › Dancer."
+  }
+}
