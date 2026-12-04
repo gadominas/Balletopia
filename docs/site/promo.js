@@ -10,7 +10,7 @@ const answer = (h) => h.page.evaluate(() => { const q = document.querySelector('
 
 module.exports = {
   voice: 'af_heart',
-  say: [['\\bBalletopia\\b', 'Balleh-toe-pia'], ['\\bplié\\b', 'plee-ay'], ['\\bAna\\b', 'Anna']],   // spelled for the voice; captions keep the real words
+  say: [['\\bBalletopia\\b', '[Balletopia](/bˌæləˈtOpiə/)'], ['\\bplié\\b', '[plié](/pliˈA/)'], ['\\bAna\\b', 'Anna']],   // Kokoro phonemes (its own notation: A as in day, O as in go); captions keep the real words
   tagline: ['Little', 'dancers.', 'Big dreams.'],
   shot: {},
   site: {
@@ -25,7 +25,7 @@ module.exports = {
   problem: {
     title: 'Meet Mia.', line: 'Three and a half, and always dancing.',
     vo: 'Mia is three and a half, and she dances everywhere. Her mum would love ballet at home. But guessing which steps are safe at her age? And a shop in reach of little fingers? Not in this house.',
-    props: [{ emoji: '🩰', label: 'Always dancing', cue: 'dances' }, { emoji: '🏠', label: 'Ballet at home', cue: 'ballet' }, { emoji: '🎂', label: 'Three and a half', cue: 'half' }],
+    props: [{ emoji: '🩰', label: 'Always dancing', cue: 'dances' }, { emoji: '🏠', label: 'Ballet at home', cue: 'home' }, { emoji: '🎂', label: 'Three and a half', cue: 'half' }],
     chores: [{ icon: '🤔', text: 'Guessing which steps are safe at her age', cue: 'guessing' }, { icon: '🛒', text: 'A shop in reach of little fingers', cue: 'shop' }],
     strike: 'Not',
   },
