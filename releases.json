@@ -1,0 +1,29 @@
+{
+  "name": "Balletopia",
+  "appId": "balletopia",
+  "script": "Balletopia.js",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "title": "The first Studio and Backstage",
+      "highlights": [
+        {
+          "icon": "🩰",
+          "title": "Today's lesson in four dance worlds",
+          "text": "Teacher Ana dances in a castle, a meadow, a forest or on a grand stage, with 0.5× speed and a tip for grown-ups."
+        },
+        {
+          "icon": "⭐",
+          "title": "XP, levels and outfits",
+          "text": "Every lesson gives 20 XP. New leotards and tutus unlock in the wardrobe along the way."
+        },
+        {
+          "icon": "🔒",
+          "title": "Backstage for grown-ups",
+          "text": "Behind a maths question: progress with the turnout rule for each age, the Shop, Ask a ballerina, Reviews and AI practice tips."
+        }
+      ]
+    }
+  ]
+}
