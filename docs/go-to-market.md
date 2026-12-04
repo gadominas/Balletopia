@@ -1,10 +1,10 @@
 # Go-to-market
 
-> Derived from the [strategic blueprint](source/strategic-blueprint.md).
+> Derived from the [strategic blueprint](source/strategic-blueprint.md) and the [project handoff](source/project-handoff.md).
 
 ## 1. Solve supply first
 
-Start with the **founder's existing network of professional ballerinas**. They supply both sides of the product:
+Start with the **founder's existing network of professional ballerinas**, which comes through Kristina, who teaches ballet. They supply both sides of the product:
 
 - **Content**: lessons filmed on green screen.
 - **Feedback**: text Q&A and annotated video reviews for Pro and Elite subscribers.

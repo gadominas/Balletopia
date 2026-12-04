@@ -10,8 +10,20 @@ The things the source material doesn't settle, gets wrong or leaves contradictor
 | S2 | **The feedback-engine section is cut off.** It ends at "...a multi-modal Q&A and feedback engine:" and lists no modes. | Blueprint, Q&A section | Find the original text, or define the modes. See [product-spec.md](product-spec.md) §5. |
 | S3 | **The citations don't match.** The kinesiology and green-screen claims cite [1] (a market report) and [2] (a payments blog). The turnout sources [3] and [4] are never cited. | Blueprint, throughout | Re-cite the curriculum claims to [3] and [4], or to clinical sources. |
 | S4 | **Statistics without sources**: parent-spending figures, "44% higher revenue growth" with three or more tiers, the 8–10 minute attention span. | Blueprint | Find a source for each, or remove it before external use. |
-| S5 | **Only a summary of the naming report is available.** The 14 names checked, the six test languages and the full filing plan are missing. | Naming report | Add the full report to `docs/source/`. |
+| S5 | **The naming report is incomplete here.** The handoff supplied the test languages, the store copy and the full filing plan, but the list of 14 names checked is still missing. | Naming report | Add the full report to `docs/source/` if it exists. |
+| S7 | **Banuba and DeepAR are the wrong kind of tool** for pre-recorded lessons; they are mainly for live camera effects (correction from the handoff). | Blueprint, green screen | Use alpha video with the scenery placed behind it. See [product-spec.md](product-spec.md) §4. |
+| S8 | **Reference material not in the repo:** the six RAD app screenshots and the original strategy file (attachment.txt). The blueprint text is in `docs/source/`. | Handoff | Add the screenshots to `docs/reference/` if they can be kept here. |
 | S6 | **"GDPR-K" isn't a legal name.** It means the GDPR's rules for children (Art. 8). | Blueprint | Wording only. Explained in [compliance.md](compliance.md). |
+
+## Monetization
+
+| # | Question |
+|---|---|
+| **M1** | **How do lesson packs and subscriptions fit together?** (a) Packs bought one at a time, with subscriptions only for ballerina feedback; or (b) packs, plus Elite includes all packs. The prototype has both, and they overlap. See [monetization.md](monetization.md). |
+| M2 | Real pack prices (the catalogue's are placeholders). |
+| M3 | Ballerina pay per question and per video review; margins after the 15–30% store fee. |
+| M4 | Reply-time promise for ballerina questions (`[RESPONSE TIME]` in the prototype). |
+| M5 | Rights to story-dance music and choreography (Swan Lake, Nutcracker packs): original or public domain only. |
 
 ## Product decisions
 
@@ -21,7 +33,7 @@ The things the source material doesn't settle, gets wrong or leaves contradictor
 | P2 | Review turnaround SLA and what an annotation contains. |
 | P3 | Does "unlimited" text Q&A need a fair-use limit? |
 | P4 | Child-profile model, and household sharing on Android. |
-| P5 | Dance worlds composited on the device (Banuba or DeepAR) or pre-composited video? |
+| P5 | Confirm that alpha-video playback (the recommended approach) performs well on iOS and Android. |
 | P6 | XP values, streak rules and the avatar reward catalogue. |
 | P7 | Do unused video reviews roll over? |
 

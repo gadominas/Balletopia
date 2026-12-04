@@ -1,6 +1,6 @@
 # Curriculum by age, with safety rules
 
-> **Not yet signed off.** These thresholds are copied from the [strategic blueprint](source/strategic-blueprint.md). A qualified dance-pedagogy professional, ideally with pediatric physiotherapy input, MUST review and sign off this guide before any lesson is filmed. The source's citations for this section point at market-research sources, not at the turnout sources (see [open-questions.md](open-questions.md)), so the evidence still has to be checked.
+> **Not yet signed off.** These thresholds are copied from the [strategic blueprint](source/strategic-blueprint.md), with the handoff's wording where it is clearer. In the prototype, the child's age band sets the lessons, the stage and the turnout rule shown in Backstage. A qualified dance-pedagogy professional, ideally with pediatric physiotherapy input, MUST review and sign off this guide before any lesson is filmed. The source's citations for this section point at market-research sources, not at the turnout sources (see [open-questions.md](open-questions.md)), so the evidence still has to be checked.
 
 ## Why this matters
 
@@ -11,8 +11,8 @@ Turnout is the outward rotation of the legs from the hip, and it defines classic
 | Phase | Ages (as stated) | Turnout rule | Example content |
 |---|---|---|---|
 | 1. Parallel foundation | 3–4 | **No turnout.** Every movement is in parallel. | Pliés and tendus in parallel. |
-| 2. Introducing rotation | 4–6 | Rotation introduced gradually, **mainly through non-weight-bearing exercises** (for example on the floor, *proposed*). In standing work, first position at **a natural 45° at most**. | Non-weight-bearing rotation exercises; gentle standing first position. *(examples proposed)* |
-| 3. Developing turnout | 7–10 | First position at **90°** may be expected and practised. | Standing work at 90° first position. *(example proposed)* |
+| 2. Introducing rotation | 4–6 | Rotation introduced gradually, **mainly through non-weight-bearing exercises** (the handoff says sitting or lying exercises). In standing work, first position at **a natural 45° at most**. | Non-weight-bearing rotation exercises; gentle standing first position. *(examples proposed)* |
+| 3. Developing turnout | 7–10 | First position at **90°** at most, **never forced**. | Standing work at 90° first position. *(example proposed)* |
 | Not allowed | Under 12 at the earliest | **No pointe work.** It needs bone maturity that usually doesn't arrive before 12 at the earliest. | Parents are told explicitly. |
 
 ## Ambiguities to settle at sign-off

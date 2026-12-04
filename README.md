@@ -12,16 +12,17 @@ The child's space is the **Studio**. The parent's space, behind a parental gate,
 
 🎬 Promo film: https://claude.ai/artifact/Fjbu1n7oGH4e5gZjhiLY7b
 
-> **Status:** concept and planning. There's no code yet. The name **Balletopia** is a working name and has **not** been cleared as a trademark. See [docs/brand-and-naming.md](docs/brand-and-naming.md).
+> **Status:** concept and planning. There's a playable [UI prototype](https://claude.ai/artifact/6sdRSqtj3rMHh8VcZGJwAj) (a Claude artifact) but no app code yet. The biggest open decision is how lesson packs and subscriptions fit together (M1 in [open questions](docs/open-questions.md)). The name **Balletopia** is a working name and has **not** been cleared as a trademark. See [docs/brand-and-naming.md](docs/brand-and-naming.md).
 
 ## Docs
 
 | Doc | What's in it |
 |---|---|
 | [Product spec](docs/product-spec.md) | Users, Studio and Backstage, dance worlds, feedback engine, gamification |
+| [UI prototype](docs/prototype.md) | What the playable mock-up covers, the playtest script, lessons from the RAD app |
 | [Curriculum and safety](docs/curriculum-safety.md) | Age phases, turnout limits, the pointe ban. **Needs sign-off from a professional.** |
 | [Compliance](docs/compliance.md) | COPPA, GDPR for children, App Store Kids Category (1.3 and 5.1.4), parental gate, VPC |
-| [Monetization](docs/monetization.md) | Tiers at USD 14.99, 39.99 and 99.99; RevenueCat; Family Sharing; unit economics to do |
+| [Monetization](docs/monetization.md) | Lesson packs and subscription tiers, decision M1, the example pack catalogue, unit economics |
 | [Market and competitors](docs/market-and-competitors.md) | Market figures (unverified), STEEZY, CLI Studios, Dance Masterclass, RAD Video |
 | [Brand and naming](docs/brand-and-naming.md) | Why Balletopia, the Hong Kong risk, backup names, filing plan |
 | [Go-to-market](docs/go-to-market.md) | Ballerina supply, growth through creators, launch order |
@@ -34,3 +35,4 @@ The original inputs are kept unchanged in [`docs/source/`](docs/source/):
 
 - [Strategic blueprint](docs/source/strategic-blueprint.md)
 - [Naming report summary](docs/source/naming-report-summary.md)
+- [Project handoff](docs/source/project-handoff.md): the latest summary, with the prototype, lesson packs and open decisions

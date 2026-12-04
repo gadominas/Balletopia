@@ -7,7 +7,7 @@
 Goal: remove the risks that would force a rebuild or a rename.
 
 - [ ] **Trademark clearance** for "Balletopia" by an attorney in classes 9, 41, 25 and 28, with an answer on Hong Kong ([brand-and-naming.md](brand-and-naming.md))
-- [ ] Decide whether to buy **Balletopia.com**
+- [ ] Make an offer on **balletopia.com**; register **balletopia.app**; claim **@balletopia** handles
 - [ ] **Curriculum sign-off** by a dance-pedagogy professional, settling the age-overlap and angle questions ([curriculum-safety.md](curriculum-safety.md))
 - [ ] **Compliance plan** from counsel: VPC method, DPIA, privacy policy, SDK review ([compliance.md](compliance.md))
 - [ ] **Ballerina supply**: number of committed reviewers, pay model, safeguarding and background checks, content contract
@@ -18,18 +18,22 @@ Goal: remove the risks that would force a rebuild or a rename.
 
 ## Phase 1: Prototype and content pilot
 
-- [ ] Clickable prototype of the Studio and Backstage, for testing with parents and ballerinas
-- [ ] Technical spike: dance-world compositing on the device (Banuba or DeepAR) versus pre-composited video
-- [ ] Pilot green-screen shoot: a few lessons in each age phase
-- [ ] Parent interviews and name tests with native speakers
+- [x] Clickable prototype of the Studio, Backstage and Shop ([prototype.md](prototype.md))
+- [ ] **Choose the monetization model (M1)** and update the prototype's Plan tab
+- [ ] Design the ballerina feedback flow (the missing blueprint section)
+- [ ] Run the [playtest script](prototype.md#playtest-script) with a few parents and children
+- [ ] Technical spike: alpha-video lessons with the scenery placed behind them in the app
+- [ ] Pilot green-screen shoot: the free starter pack for one age band
+- [ ] Name tests with 5–10 native-speaker parents each in Japanese, Korean, Mandarin, Hindi, French and Lithuanian
 
-**Gate:** parents understand and want it; the compositing approach is chosen.
+**Gate:** parents understand and want it; the pricing model and compositing approach are chosen.
 
-## Phase 2: MVP (Basic tier)
+## Phase 2: MVP (lessons)
 
-- [ ] Studio: lessons by phase, dance worlds, XP and avatar
+- [ ] Studio: lesson packs by age band, dance worlds, XP and avatar, Wardrobe
+- [ ] Free starter pack for each age band; Shop with Restore purchases
 - [ ] Backstage: parental gate, child profiles, progress, subscription
-- [ ] RevenueCat billing and Family Sharing
+- [ ] RevenueCat billing (packs, plus subscriptions if M1 keeps them) and Family Sharing
 - [ ] VPC flow, scoped by counsel. Basic may still collect children's personal data (profiles, progress, persistent identifiers), and the same flow is needed for Pro uploads.
 
 **Gate:** App Store Kids Category review passed; first paying families in the launch market.
