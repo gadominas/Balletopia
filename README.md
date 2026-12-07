@@ -26,8 +26,9 @@ Pick a dance world. Dance today's lesson with Teacher Ana. Earn XP and new outfi
 ## See it in action
 
 <p align="center">
-  <img src="docs/media/wall.gif" width="100%" alt="Balletopia's screens in turn: the Studio home, a lesson in the Magic Castle, the reward with a new tutu, the packs for ages 3–4, the wardrobe, the maths gate and Backstage progress with the turnout rule.">
+  <a href="docs/media/intro.mp4"><img src="docs/media/intro-card.webp" width="31%" alt="Balletopia in action: Mia picks the Flower Meadow and dances Pliés in parallel with Teacher Ana, the grown-ups tip opens, the bow brings +20 XP and a tutu and tiara she tries on, then a grown-up answers the maths question and Backstage shows her progress and the turnout rule for her age."></a>
 </p>
+<p align="center"><a href="docs/media/intro.mp4"><b>▶ Watch the full intro</b></a> (0:37)</p>
 <p align="center">Or take the tour, with a lesson you can dance through yourself, on the <a href="https://gadominas.github.io/Balletopia/"><b>Balletopia site</b></a>.</p>
 
 ## Screenshots
@@ -67,7 +68,7 @@ Pick a dance world. Dance today's lesson with Teacher Ana. Earn XP and new outfi
 </p>
 
 > [!NOTE]
-> Screenshots are rendered from the app's real interface with invented sample data. Mia and Teacher Ana are invented, the practice tips are a saved example, and the prices are placeholders.
+> Screenshots are rendered from the app's real interface with invented sample data. Mia and Teacher Ana are invented, the practice tips are a saved example, and the prices are placeholders. The video is recorded from the real script in the Scriptable emulator, not on a phone, with the same invented family, so every recording is the same; no AI is called in it.
 
 ## Highlights
 
