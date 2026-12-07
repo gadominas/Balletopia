@@ -258,6 +258,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
     <a class="brand" href="#top" aria-label="Balletopia home"><img src="assets/icon-1024.png" alt="" width="34" height="34"><span>Ballet<b>opia</b></span></a>
     <nav aria-label="Main">
       <a href="#promo">Film</a>
+      <a href="#video">Watch</a>
       <a href="#story">Mia’s Thursday</a>
       <a href="#screens">Screens</a>
       <a href="https://github.com/gadominas/Balletopia">GitHub</a>
@@ -275,7 +276,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
       <p class="lead">Your child picks a dance world and follows Teacher Ana through a short lesson that is safe for their age, then earns XP and new outfits. You keep the settings, the shop and the practice tips Backstage, behind a maths question.</p>
       <div class="cta">
         <a class="btn btn-main" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Install Balletopia free</a>
-        <a class="btn btn-line" href="#promo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch Mia’s lesson</a>
+        <a class="btn btn-line" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch it, 37 seconds</a>
       </div>
       <p class="facts">Free · iPhone and iPad · Runs in the free Scriptable app · A proof of concept: lessons await sign-off by a dance professional · AI optional, for grown-ups, with your own Claude or OpenAI key</p>
     </div>
@@ -327,6 +328,30 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
     <p class="note">Balletopia's real screens, recorded in the Scriptable emulator with an invented dancer and sample data; the practice tips are a saved example. The voice is synthetic. A proof of concept: the lessons await sign-off by a dance professional. Not affiliated with Scriptable, Apple, Anthropic or OpenAI.</p>
   </div>
 </section><!-- /film -->
+
+<!-- Video: the intro (repo-site VIDEO.md) in a phone frame, plays muted when in view; chapters seek and follow along -->
+<section class="film" id="video">
+  <div class="wrap">
+    <div class="phone">
+      <video id="vid" src="assets/media/intro.mp4" poster="assets/media/poster.jpg" muted playsinline loop preload="metadata" aria-label="Mia picks the Flower Meadow and dances Pliés in parallel with Teacher Ana, the tip for grown-ups opens, the bow brings 20 XP and a tutu and tiara, then a grown-up answers the maths question and Backstage shows the turnout rule for her age"></video>
+    </div>
+    <div class="film-copy">
+      <h2>One lesson, from the first step to the bow</h2>
+      <p class="lead">Mia dances five short steps that are safe at three and a half, and earns a tutu. Then her mum opens Backstage to see what comes next.</p>
+      <ol class="chapters" id="chapters">
+        <li><button type="button" data-t="0"><time>0:00</time>The tutu draws itself</button></li>
+        <li><button type="button" data-t="2"><time>0:02</time>Hi, Mia: today’s lesson, in the Flower Meadow</button></li>
+        <li><button type="button" data-t="7"><time>0:07</time>Teacher Ana shows each step</button></li>
+        <li><button type="button" data-t="10"><time>0:10</time>A tip for grown-ups: feet parallel</button></li>
+        <li><button type="button" data-t="23"><time>0:23</time>Bravo, Mia! +20 XP</button></li>
+        <li><button type="button" data-t="25"><time>0:25</time>The tutu and tiara, tried on</button></li>
+        <li><button type="button" data-t="28"><time>0:28</time>Grown-ups only: a maths question</button></li>
+        <li><button type="button" data-t="30"><time>0:30</time>Backstage: the turnout rule for her age</button></li>
+      </ol>
+      <p class="note">Recorded from the real app in the Scriptable emulator, not on a phone, with an invented dancer and sample data; the practice tips are a saved example and no AI is called.</p>
+    </div>
+  </div>
+</section>
 
 <!-- Story: a few days of a named, invented person or team using the app, told as steps (it is a sequence). The phone on
      the left shows each step's screen (bare screens from site-assets.js); on phones each step carries its own screen. -->
@@ -552,6 +577,21 @@ await eval("(async () => {" + code + "\n})()");</div></div></li>
     v.addEventListener('play', function () { if (intro && !intro.paused) intro.pause(); });
   })();
   // ── /film ──
+  // ── video: plays muted when in view; chapters seek and follow along ──
+  var vid = $('#vid'), chs = [].slice.call(document.querySelectorAll('#chapters button'));
+  if (vid) {
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (!reduce) vid.play().catch(function () {}); } else vid.pause();
+    }, { threshold: .35 }).observe(vid);
+    chs.forEach(function (b) { b.addEventListener('click', function () { vid.currentTime = +b.dataset.t; vid.play().catch(function () {}); }); });
+    vid.addEventListener('timeupdate', function () {
+      var t = vid.currentTime, on = 0;
+      chs.forEach(function (b, k) { if (t >= +b.dataset.t) on = k; });
+      chs.forEach(function (b, k) { b.classList.toggle('on', k === on); });
+    });
+    if (reduce) vid.setAttribute('controls', '');
+  }
+
   // ── story: the phone shows the step you're reading ──
   var steps = [].slice.call(document.querySelectorAll('.step')), shots = [].slice.call(document.querySelectorAll('#story-screens img'));
   var io = new IntersectionObserver(function (es) {
