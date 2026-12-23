@@ -8,5 +8,11 @@
     "08-gate",
     "09-progress"
   ],
-  "poster": 12
+  "poster": 12,
+  "builtFor": {
+    "screens": "1.0.0",
+    "video": "1.0.1",
+    "film": "1.0.0",
+    "page": "1.0.1"
+  }
 }
