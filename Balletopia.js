@@ -25,7 +25,7 @@
 
 // ───────── In-app updates (app-blueprints · in-app-updates) ─────────
 // This build's version. When releasing, bump it and add a matching entry to releases.json.
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const APP_ID = 'balletopia';   // unique per app, never changes
 const REPO_RAW = 'https://raw.githubusercontent.com/gadominas/Balletopia/main/';
 const SCRIPT_FILE = 'Balletopia.js';   // the script's file name in the repository
@@ -44,6 +44,7 @@ const BLUEPRINTS = [
   { id: 'ai-configuration', name: 'AI configuration', version: '1.0.2', since: '1.0.0' },
   { id: 'launch-screen', name: 'Launch screen', version: '1.0.2', since: '1.0.0' },
   { id: 'widgets', name: 'Widgets', version: '1.2.1', since: '1.0.0' },
+  { id: 'portrait-only', name: 'Portrait only', version: '1.0.0', since: '1.1.0' },
   { id: 'audio-playback', name: 'Sound with the Ring/Silent switch on', version: '1.0.2', since: '1.0.0' },
 ];
 // What each blueprint is, shown when a Built with row is tapped (settings blueprint, Step 9).
@@ -55,6 +56,7 @@ const BLUEPRINT_ABOUT = {
   'ai-configuration': { what: "How the app connects to Claude or OpenAI.", does: "Keeps your key in the iPhone Keychain, lets you pick the provider and model, tests the connection and counts the tokens each feature uses.", drives: "Settings › AI settings, every AI feature, and the ✦ AI label on everything AI wrote.", why: "Your key goes only to its own provider, you can see what AI uses, and the app still works without a key." },
   'launch-screen': { what: "The branded screen the app opens on.", does: "Shows the app's logo, name and tagline for about two and a half seconds; a tap skips it, and Reduce Motion keeps it still.", drives: "The first moment after the app opens, with the same logo as the icon and the widget.", why: "The app starts the same recognisable way every time while its page gets ready behind the screen, and the screen can never get stuck." },
   'widgets': { what: "The shared design for the app's Home Screen and Lock Screen widgets.", does: "Draws the app's logo and name, one headline figure or title, a few rows and an updated line, from the app's own data.", drives: "Every widget size, the Lock Screen versions, and the widget's settings.", why: "Widgets name their app, look like one family, say when their data is old, and never show a script error." },
+  'portrait-only': { what: "The app stays upright: turn your iPhone or iPad sideways and the screen doesn't turn with it.", does: "When the device turns, the app turns the other way, so it stays upright in your hand, at the place you were, as if rotation were locked.", drives: "Every screen of the app, its sheets and its launch screen; not iOS's own keyboard, prompts and share sheet, which turn with the device.", why: "The app is laid out for portrait; sideways it would squeeze into a wide, short window and lose your place." },
   'audio-playback': { what: "The rule that lets sound you asked for play with the Ring/Silent switch on.", does: "While the app reads, speaks or plays a sound you started, it tells iOS it is a media player, and gives sound back to other apps when it stops.", drives: "Reading aloud, spoken words, timer beeps and any other sound the app makes.", why: "Without it, iOS silently mutes the app while it looks as if it is playing." },
 };
 
@@ -733,12 +735,10 @@ function clientApp() {
     const pre = $("#logpre"); pre.scrollTop = pre.scrollHeight;
   }
   window.__onLog = () => { if (!logOpen) return; const pre = $("#logpre"); if (!pre) return; const end = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 30; pre.textContent = logText(); if (end) pre.scrollTop = pre.scrollHeight; };
-  // Always portrait (the <head> script): sideways, the body is the page's scroller and touches arrive turned
+  // Portrait only (app-blueprints · portrait-only): sideways, <body> is the page's scroller inside the turned <html>
   const rot = () => document.documentElement.getAttribute("data-rot") || "";
   const scroller = () => rot() ? document.body : (document.scrollingElement || document.documentElement);
   const toTop = () => { scroller().scrollTop = 0; if (!rot()) window.scrollTo(0, 0); };
-  window.__scrollTop = () => scroller().scrollTop;
-  window.__touchPoint = t => rot() === "90" ? { x: innerHeight - t.clientY, y: t.clientX } : rot() === "-90" ? { x: t.clientY, y: innerWidth - t.clientX } : { x: t.clientX, y: t.clientY };
   function armOnce(key, after) {   // destructive actions take two taps, with a ~3.5 s Confirm state
     if (armed === key) { armed = null; return true; }
     armed = key; after();
@@ -1552,7 +1552,7 @@ body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 button:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:6px}
 
-#top{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(env(safe-area-inset-top) + 12px) 18px 0;border-bottom:1px solid var(--rule)}
+#top{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(var(--sat) + 12px) 18px 0;border-bottom:1px solid var(--rule)}
 .tb{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .brand{font:700 calc(28px * var(--ts))/1 var(--display);letter-spacing:-.02em;margin:0}
 .status{color:var(--muted);font-size:calc(13.5px * var(--ts));margin-top:6px}
@@ -1592,10 +1592,10 @@ button:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-r
 
 .sheet{position:fixed;inset:0;z-index:10;background:var(--paper);transform:translateY(102%);transition:transform .28s ease;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sheet.open{transform:none}
-.sh-head{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 18px 12px;border-bottom:1px solid var(--rule)}
+.sh-head{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:calc(var(--sat) + 14px) 18px 12px;border-bottom:1px solid var(--rule)}
 .sh-head h2{font:700 calc(24px * var(--ts))/1 var(--display);margin:0}
 .link{color:var(--signal);font-weight:600;font-size:16px}
-.sh-body{padding:16px 18px calc(env(safe-area-inset-bottom) + 40px)}
+.sh-body{padding:16px 18px calc(var(--sab) + 40px)}
 .field{display:flex;gap:8px}
 .field input{flex:1;min-width:0;font:16px var(--sans);padding:11px 13px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink)}
 .field input:focus{outline:2px solid var(--signal);outline-offset:-1px}
@@ -1614,8 +1614,8 @@ button.srow.bp{width:100%;background:none;border:0;border-bottom:1px solid var(-
 .switch.on::after{transform:translateX(18px)}
 .ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:5px;flex:none}
 .ico path:first-child{fill:currentColor;stroke:none}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:20;
-  background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;max-width:88vw;text-align:center;transition:opacity .2s,transform .2s}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 22px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:20;
+  background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;max-width:calc(88 * var(--pvw));text-align:center;transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .booting{display:flex;align-items:center;justify-content:center;gap:10px;padding:80px 20px;color:var(--muted);font-size:calc(14px * var(--ts))}
 .startlog{white-space:pre-wrap;font:12px/1.45 ui-monospace,Menlo,monospace;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:10px;margin:8px 0;color:var(--ink-2);-webkit-user-select:text;user-select:text;max-height:260px;overflow:auto}
@@ -1634,7 +1634,7 @@ button.srow.bp{width:100%;background:none;border:0;border-bottom:1px solid var(-
 #upd{position:fixed;inset:0;z-index:48;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
 .updtag.warn{background:var(--danger);color:#fff}
 .danger-fill{background:var(--danger);color:#fff}
-.updp{width:100%;background:var(--sheet);color:var(--ink);border-radius:22px 22px 0 0;padding:20px 18px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;animation:updup .25s ease-out}
+.updp{width:100%;background:var(--sheet);color:var(--ink);border-radius:22px 22px 0 0;padding:20px 18px calc(16px + var(--sab));display:flex;flex-direction:column;gap:8px;animation:updup .25s ease-out}
 @keyframes updup{from{transform:translateY(40px);opacity:.4}}
 .updtag{align-self:flex-start;background:var(--signal);color:var(--sheet);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
 .updt{margin:6px 0 0;font:700 calc(22px * var(--ts))/1.2 var(--display);letter-spacing:-.01em}
@@ -1649,13 +1649,13 @@ button.srow.bp{width:100%;background:none;border:0;border-bottom:1px solid var(-
 .updgo{padding:13px;font-size:16px;text-align:center}
 .updgo[disabled]{opacity:.6}
 .updlater{padding:11px;background:var(--paper);border-radius:10px;text-align:center;font-weight:600;color:var(--ink-2)}
-.ver{text-align:center;color:var(--muted);font-size:12px;margin:0;padding:0 0 calc(env(safe-area-inset-bottom) + 24px)}
+.ver{text-align:center;color:var(--muted);font-size:12px;margin:0;padding:0 0 calc(var(--sab) + 24px)}
 #aisheet{z-index:14}
 #bpabout{position:fixed;inset:0;z-index:15;pointer-events:none}
 #bpabout.open{pointer-events:auto}
 .bp-dim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
 #bpabout.open .bp-dim{opacity:1}
-.bp-card{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-top:1px solid var(--rule);border-radius:20px 20px 0 0;padding:18px 20px calc(env(safe-area-inset-bottom) + 28px);transform:translateY(102%);transition:transform .28s ease}
+.bp-card{position:absolute;left:0;right:0;bottom:0;max-height:calc(86 * var(--pvh));overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-top:1px solid var(--rule);border-radius:20px 20px 0 0;padding:18px 20px calc(var(--sab) + 28px);transform:translateY(102%);transition:transform .28s ease}
 #bpabout.open .bp-card{transform:none}
 .bp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
 .bp-kick{display:block;font:700 calc(11.5px * var(--ts))/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
@@ -1738,13 +1738,6 @@ textarea.cfgin.wide{resize:vertical}
   .splash *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
   .splash{animation:spOut .3s ease 1.6s forwards!important}
 }
-/* Always portrait: sideways, the page turns the other way and the body becomes its scroller (the <head> script sets data-rot) */
-html[data-rot]{overflow:hidden;height:100%}
-html[data-rot] body{position:fixed;top:0;left:0;width:100vh;height:100vw;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;transform-origin:0 0}
-html[data-rot="90"] body{transform:rotate(-90deg) translateX(-100%)}
-html[data-rot="-90"] body{transform:rotate(90deg) translateY(-100%)}
-html[data-rot="90"] #top,html[data-rot="90"] .sh-head{padding-top:calc(env(safe-area-inset-left) + 14px)}
-html[data-rot="-90"] #top,html[data-rot="-90"] .sh-head{padding-top:calc(env(safe-area-inset-right) + 14px)}
 /* Loading: three embers; after 8 s, Try again and the log (pure CSS, so it shows even if a script stalls) */
 .loading{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:64px 22px 40px;color:var(--ink-2)}
 .loading .ld-t{font-size:calc(15px * var(--ts));font-weight:600;color:var(--ink)}
@@ -1759,9 +1752,9 @@ html[data-rot="-90"] #top,html[data-rot="-90"] .sh-head{padding-top:calc(env(saf
 .ld-m{margin:0 0 12px;color:var(--muted);font-size:calc(14px * var(--ts));max-width:30em}
 .ld-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ld-log{width:100%;max-width:560px;margin-top:6px;text-align:left}
-.ld-log pre,.console{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:#0B0E12;color:#D7DEE7;border-radius:12px;padding:12px 14px;max-height:46vh;overflow:auto;-webkit-user-select:text;user-select:text}
+.ld-log pre,.console{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:#0B0E12;color:#D7DEE7;border-radius:12px;padding:12px 14px;max-height:calc(46 * var(--pvh));overflow:auto;-webkit-user-select:text;user-select:text}
 .ld-log .sm{margin-top:8px}
-.console{max-height:62vh;margin:12px 0 4px}
+.console{max-height:calc(62 * var(--pvh));margin:12px 0 4px}
 #logsheet{z-index:16}
 @media (prefers-reduced-motion:reduce){.embers i{animation:none;height:18px;opacity:.9}}
 .link.danger{color:var(--danger)}
@@ -1789,9 +1782,9 @@ svg .fill{fill:currentColor;stroke:none}
 .bs-tabs::-webkit-scrollbar{display:none}
 .bs-tabs button{flex:1;padding:8px 10px;border-radius:10px;font-weight:600;font-size:calc(14px * var(--ts));color:var(--ink-2);white-space:nowrap;text-align:center}
 .bs-tabs button.on{background:var(--signal-wash);color:var(--signal)}
-#view{max-width:720px;margin:0 auto;padding:0 0 calc(env(safe-area-inset-bottom) + 96px)}
-body[data-screen=backstage] #view,body[data-screen=lesson] #view,body[data-screen=reward] #view{padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
-#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-around;background:var(--sheet);border-top:1px solid var(--rule);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+#view{max-width:720px;margin:0 auto;padding:0 0 calc(var(--sab) + 96px)}
+body[data-screen=backstage] #view,body[data-screen=lesson] #view,body[data-screen=reward] #view{padding-bottom:calc(var(--sab) + 30px)}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-around;background:var(--sheet);border-top:1px solid var(--rule);padding:6px 6px calc(var(--sab) + 6px)}
 #tabs[hidden]{display:none}
 #tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;padding:4px 0;color:var(--muted);font-size:calc(11.5px * var(--ts));font-weight:700}
 #tabs button svg{width:26px;height:26px}
@@ -1878,11 +1871,11 @@ body[data-screen=backstage] #view,body[data-screen=lesson] #view,body[data-scree
 .otile.locked .sw-dot{opacity:.45}
 /* The lesson player */
 .lp{padding-bottom:20px}
-.lp-stage{position:relative;height:min(62vh,440px);overflow:hidden;background:#1A1324}
+.lp-stage{position:relative;height:min(calc(62 * var(--pvh)),440px);overflow:hidden;background:#1A1324}
 .lp-stage>.art{position:absolute;inset:0;width:100%;height:100%}
 .teacher{position:absolute;left:50%;bottom:8px;width:150px;height:225px;transform:translateX(-50%);filter:drop-shadow(0 0 8px rgba(255,255,255,.45));animation:sway 2.6s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
-.lp-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 14px 0}
+.lp-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(var(--sat) + 12px) 14px 0}
 .lp-title{flex:1;text-align:center;color:#FFF7FB;font:700 calc(16px * var(--ts))/1.2 var(--display);text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .round{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:rgba(20,12,32,.55);color:#FFF7FB;flex:none}
 .round[disabled]{opacity:.35}
@@ -1906,7 +1899,7 @@ body[data-screen=backstage] #view,body[data-screen=lesson] #view,body[data-scree
 .tipbox b{color:var(--amber)}
 .tipbox p{margin:4px 0 0;font-size:calc(14.5px * var(--ts))}
 /* Reward */
-.reward{display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top) + 34px) 22px 10px}
+.reward{display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--sat) + 34px) 22px 10px}
 .rw-stars{display:flex;gap:8px;color:var(--gold)}
 .rw-stars svg{width:38px;height:38px}
 .rw-stars svg:nth-child(2){width:52px;height:52px;margin-top:-10px}
@@ -1960,7 +1953,7 @@ body[data-screen=backstage] #view,body[data-screen=lesson] #view,body[data-scree
 .contents li{margin:3px 0}
 .owned{color:var(--signal);font-weight:700}
 .buy-dim{position:fixed;inset:0;z-index:11;background:rgba(20,12,32,.5)}
-.buy{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--sheet);border-radius:24px 24px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 26px)}
+.buy{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--sheet);border-radius:24px 24px 0 0;padding:22px 20px calc(var(--sab) + 26px)}
 .buy h2{font:700 calc(23px * var(--ts))/1.2 var(--display);margin:0 0 8px}
 .buy p{margin:0 0 8px}
 .buy .acts-row>*{flex:1;text-align:center;padding:13px}
@@ -1987,26 +1980,123 @@ const SETTINGS_SVG = `<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 
 const THEME_IDS = ["ink", "sepia", "mint", "contrast", "slate", "night"];
 const initTheme = THEME_IDS.includes(settings.theme) ? settings.theme : (Device.isUsingDarkAppearance() ? "night" : "ink");
 
+// Portrait only (app-blueprints · portrait-only 1.0.0), generated from portrait-head.html by tools/portrait-snippet.js.
+// Paste above buildHTML() and put ${PORTRAIT_HEAD} in the <head> of every page the app builds, right after the viewport
+// <meta> and before any other <style> or <script>. Never edit it by hand: change portrait-head.html and regenerate.
+const PORTRAIT_HEAD = [
+  "<style>",
+  "/* Portrait only (app-blueprints · portrait-only): sideways, <html> turns the other way and stays upright on the phone,",
+  "   and <body> becomes the page's scroller inside it, so position:fixed parts (sheets, bars, toasts) stay put while it scrolls.",
+  "   --sat --sab --sal --sar: the safe-area insets on the page's own top, bottom, left and right; --pvh --pvw: 1% of the",
+  "   page's own height and width. Use them in place of env(safe-area-inset-*) and vh/vw, which follow the glass. */",
+  "html{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--pvh:1vh;--pvw:1vw}",
+  "html[data-rot]{width:100vh;height:100vw;overflow:hidden;transform-origin:0 0;--pvh:1vw;--pvw:1vh}",
+  "html[data-rot=\"90\"]{transform:rotate(-90deg) translateX(-100%);--sat:env(safe-area-inset-left,0px);--sab:env(safe-area-inset-right,0px);--sal:env(safe-area-inset-bottom,0px);--sar:env(safe-area-inset-top,0px)}",
+  "html[data-rot=\"-90\"]{transform:rotate(90deg) translateY(-100%);--sat:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-left,0px);--sal:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-bottom,0px)}",
+  "html[data-rot] body{box-sizing:border-box;height:100%;min-height:0;margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}",
+  "</style>",
+  "<script>",
+  "// Portrait only (app-blueprints · portrait-only). Scriptable can't lock its window's orientation and iOS doesn't let a",
+  "// page lock it, so when the phone turns sideways <html> turns the other way (data-rot on <html>, the CSS above) and",
+  "// stays upright on the phone, as if rotation were locked. While it's turned, the page still sees a portrait world:",
+  "// touch and mouse coordinates, getBoundingClientRect(), elementFromPoint(), innerWidth/innerHeight and the window's",
+  "// scrolling (scrollY, scrollTo, scroll events, document.scrollingElement) are all in the upright page's terms, so the",
+  "// app's own code needs no changes. Runs first in <head>; ES5, no backticks, no template placeholders.",
+  "(function () {",
+  "  var W = window, D = document, H = D.documentElement;",
+  "  if (W.__portrait) return;",
+  "  function desc(o, k) { for (var p = o; p; p = Object.getPrototypeOf(p)) { var d = Object.getOwnPropertyDescriptor(p, k); if (d) return d; } return null; }",
+  "  function reader(o, k) { var d = desc(o, k); return !d ? function () { return 0; } : d.get ? function () { return d.get.call(o); } : function () { return d.value; }; }",
+  "  function def(o, k, d) { try { d.configurable = true; Object.defineProperty(o, k, d); return true; } catch (e) { return false; } }",
+  "  var real = {",
+  "    w: reader(W, 'innerWidth'), h: reader(W, 'innerHeight'),",
+  "    angle: function () {",
+  "      var a = W.screen && screen.orientation && typeof screen.orientation.angle === 'number' ? screen.orientation.angle : (typeof W.orientation === 'number' ? W.orientation : 0);",
+  "      return ((a % 360) + 360) % 360;",
+  "    }",
+  "  };",
+  "  var rot = '', pos = 0, busy = false;",
+  "  var seGet = (desc(D, 'scrollingElement') || {}).get, stD = desc(Element.prototype, 'scrollTop') || desc(H, 'scrollTop');",
+  "  var sX = reader(W, 'scrollX'), sY = reader(W, 'scrollY'), wScrollTo = W.scrollTo, wScrollBy = W.scrollBy;",
+  "  function docScroller() { return (seGet && seGet.call(D)) || H; }",
+  "  function scroller() { return rot && D.body ? D.body : docScroller(); }",
+  "  // a point on the glass → the same point on the upright page, and back",
+  "  function pt(x, y) { var w = real.w(), h = real.h(); return rot === '90' ? { x: h - y, y: x } : rot === '-90' ? { x: y, y: w - x } : { x: x, y: y }; }",
+  "  function glass(x, y) { var w = real.w(), h = real.h(); return rot === '90' ? { x: y, y: h - x } : rot === '-90' ? { x: w - y, y: x } : { x: x, y: y }; }",
+  "  function rect(x, y, w, h) { return W.DOMRect ? new DOMRect(x, y, w, h) : { x: x, y: y, left: x, top: y, width: w, height: h, right: x + w, bottom: y + h }; }",
+  "",
+  "  // touches and clicks arrive in the page's terms",
+  "  function turnEvents(proto) {",
+  "    if (!proto) return;",
+  "    var cx = desc(proto, 'clientX'), cy = desc(proto, 'clientY'), px = desc(proto, 'pageX'), py = desc(proto, 'pageY');",
+  "    if (!cx || !cx.get || !cy || !cy.get) return;",
+  "    var at = function (e) { return pt(cx.get.call(e), cy.get.call(e)); };",
+  "    def(proto, 'clientX', { enumerable: true, get: function () { return rot ? at(this).x : cx.get.call(this); } });",
+  "    def(proto, 'clientY', { enumerable: true, get: function () { return rot ? at(this).y : cy.get.call(this); } });",
+  "    if (px && px.get) def(proto, 'pageX', { enumerable: true, get: function () { return rot ? at(this).x + D.body.scrollLeft : px.get.call(this); } });",
+  "    if (py && py.get) def(proto, 'pageY', { enumerable: true, get: function () { return rot ? at(this).y + D.body.scrollTop : py.get.call(this); } });",
+  "  }",
+  "  turnEvents(W.MouseEvent && MouseEvent.prototype);",
+  "  turnEvents(W.Touch && Touch.prototype);",
+  "",
+  "  // boxes and hit-testing in the page's terms",
+  "  var gbr = Element.prototype.getBoundingClientRect;",
+  "  Element.prototype.getBoundingClientRect = function () {",
+  "    var r = gbr.apply(this, arguments);",
+  "    if (!rot) return r;",
+  "    var w = real.w(), h = real.h();",
+  "    return rot === '90' ? rect(h - r.bottom, r.left, r.height, r.width) : rect(r.top, w - r.right, r.height, r.width);",
+  "  };",
+  "  var efp = D.elementFromPoint;",
+  "  if (efp) D.elementFromPoint = function (x, y) { if (rot) { var g = glass(x, y); x = g.x; y = g.y; } return efp.call(D, x, y); };",
+  "",
+  "  // the window's size and scrolling are the page's",
+  "  def(W, 'innerWidth', { get: function () { return rot ? real.h() : real.w(); } });",
+  "  def(W, 'innerHeight', { get: function () { return rot ? real.w() : real.h(); } });",
+  "  def(W, 'scrollY', { get: function () { return rot ? D.body.scrollTop : sY(); } });",
+  "  def(W, 'pageYOffset', { get: function () { return rot ? D.body.scrollTop : sY(); } });",
+  "  def(W, 'scrollX', { get: function () { return rot ? D.body.scrollLeft : sX(); } });",
+  "  def(W, 'pageXOffset', { get: function () { return rot ? D.body.scrollLeft : sX(); } });",
+  "  W.scrollTo = W.scroll = function () { return rot ? D.body.scrollTo.apply(D.body, arguments) : wScrollTo.apply(W, arguments); };",
+  "  W.scrollBy = function () { return rot ? D.body.scrollBy.apply(D.body, arguments) : wScrollBy.apply(W, arguments); };",
+  "  if (seGet) def(D, 'scrollingElement', { get: function () { return scroller(); } });",
+  "  if (stD && stD.get) def(H, 'scrollTop', { get: function () { return rot ? D.body.scrollTop : stD.get.call(H); }, set: function (v) { if (rot) D.body.scrollTop = v; else stD.set.call(H, v); } });",
+  "",
+  "  // the body's scroll is the window's: relay it, and remember where the reader is so a turn keeps the place",
+  "  D.addEventListener('scroll', function (e) {",
+  "    if (busy) return;",
+  "    var s = scroller();",
+  "    if ((real.w() > real.h()) === !!rot && (e.target === D || e.target === s)) pos = s.scrollTop;   // not mid-turn",
+  "    if (rot && e.target === D.body) { busy = true; try { D.dispatchEvent(new Event('scroll', { bubbles: true })); } catch (x) {} busy = false; }",
+  "  }, true);",
+  "",
+  "  function apply() {",
+  "    var a = real.angle(), side = real.w() > real.h() && (a === 90 || a === 270), r = side ? (a === 90 ? '90' : '-90') : '';",
+  "    if (r === rot) return;",
+  "    var keep = pos;",
+  "    rot = r;",
+  "    if (r) H.setAttribute('data-rot', r); else H.removeAttribute('data-rot');",
+  "    // turned, the window itself must not stay scrolled (it would shift the whole turned page off the glass): the body scrolls",
+  "    var put = function () { if (!D.body) return; busy = true; if (rot) { wScrollTo.call(W, 0, 0); D.body.scrollTop = keep; } else wScrollTo.call(W, 0, keep); busy = false; pos = keep; };",
+  "    put();",
+  "    if (W.requestAnimationFrame) requestAnimationFrame(put);",
+  "  }",
+  "  W.__portrait = { apply: apply, real: real, rot: function () { return rot; }, scroller: scroller, toPage: pt, toGlass: glass };",
+  "  // shared names other blueprints read (pull to refresh): the page's scroll position and a touch's point on the page",
+  "  W.__scrollTop = function () { return scroller().scrollTop; };",
+  "  W.__touchPoint = function (t) { return { x: t.clientX, y: t.clientY }; };",
+  "  apply();",
+  "  W.addEventListener('resize', apply);",
+  "  W.addEventListener('orientationchange', function () { apply(); setTimeout(apply, 120); });",
+  "  if (W.screen && screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', apply);",
+  "})();",
+  "</script>",
+].join('\n');
+
 const buildHTML = () => `<!doctype html><html data-theme="${initTheme}" data-font="${settings.font === "serif" ? "serif" : "sans"}" style="--ts:${+settings.textSize || 1}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+${PORTRAIT_HEAD}
 <script>
-// Always portrait. Scriptable can't lock its window's orientation and iOS doesn't let a page lock it, so when the iPhone
-// turns sideways the page turns the other way (data-rot on <html>, CSS below): it stays upright on the phone, as if locked.
-(function () {
-  function angle() {
-    var a = screen.orientation && typeof screen.orientation.angle === "number" ? screen.orientation.angle : (typeof window.orientation === "number" ? window.orientation : 0);
-    return ((a % 360) + 360) % 360;
-  }
-  function apply() {
-    var a = angle(), side = innerWidth > innerHeight && (a === 90 || a === 270), r = side ? (a === 90 ? "90" : "-90") : "";
-    var h = document.documentElement;
-    if (r) h.setAttribute("data-rot", r); else h.removeAttribute("data-rot");
-  }
-  apply();
-  addEventListener("orientationchange", function () { apply(); setTimeout(apply, 120); });
-  addEventListener("resize", apply);
-  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", apply);
-})();
 // What's happening: every line Scriptable logs (start-up, files, updates, AI) arrives here, for the console and Copy
 window.__logs = [];
 window.__log = function (line) { window.__logs.push(line); if (window.__logs.length > 400) window.__logs.shift(); if (window.__onLog) window.__onLog(line); };
