@@ -2,6 +2,18 @@
 
 All notable changes to Balletopia. Generated from `releases.json`; edit that file, not this one.
 
+## 1.1.0 (2026-12-28): Always upright
+
+- 📱 **Always upright**: Turn your iPhone or iPad sideways and Balletopia stays upright in your hand, as if rotation were locked.
+- 📌 **Sheets stay put sideways**: With the phone sideways, an open sheet and the bars at the bottom no longer drift when you scroll.
+- 🔖 **Your place is kept**: Turn the phone and turn it back: you're at the same spot on the page.
+
+**Changes**
+
+- Sheets keep their full height sideways, and the header and bottom bar clear the notch and the home indicator
+- On an iPad in Split View or Slide Over, a window that is already tall is left as it is
+- The keyboard, iOS prompts and the share sheet still turn with the phone: iOS draws those
+
 ## 1.0.1 (2026-12-04): A widget that's ready at once
 
 - 🩰 **Widget ready at once**: The widget shows the level and today's lesson as soon as Balletopia has opened.
